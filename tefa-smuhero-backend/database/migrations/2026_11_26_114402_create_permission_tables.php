@@ -12,8 +12,10 @@ return new class extends Migration
             $table->id();
             $table->string('name', 100);
             $table->string('guard_name', 100);
-            $table->string('description', 255);
+            $table->string('description', 255)->nullable();
             $table->timestamps();
+
+            $table->unique(['name', 'guard_name']);
         });
     }
 
