@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('schedules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('subject_teacher_id')->constrained('subject_teachers')->cascadeOnDelete();
+            $table->foreignId('subject_teacher_id')->constrained('subject_teachers')->restrictOnDelete();
             $table->string('day', 20);
             $table->time('start_time');
             $table->time('end_time');

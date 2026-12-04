@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('student_scores', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
-            $table->foreignId('assessment_component_id')->constrained('assessment_components')->cascadeOnDelete();
+            $table->foreignId('student_id')->constrained('students')->restrictOnDelete();
+            $table->foreignId('assessment_component_id')->constrained('assessment_components')->restrictOnDelete();
             $table->decimal('score', 5, 2);
             $table->text('notes');
             $table->date('date');

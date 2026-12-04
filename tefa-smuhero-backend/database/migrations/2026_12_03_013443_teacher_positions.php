@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('teacher_positions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
-            $table->foreignId('position_id')->constrained('positions')->cascadeOnDelete();
+            $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
+            $table->foreignId('position_id')->constrained('positions')->restrictOnDelete();
             $table->date('assigned_at');
             $table->date('ended_at')->nullable();
             $table->string('status', 30)->default('active');
@@ -27,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('teacher_positions');
     }
 };
