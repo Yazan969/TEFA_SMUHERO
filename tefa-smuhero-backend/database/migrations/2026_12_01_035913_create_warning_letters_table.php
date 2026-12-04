@@ -10,9 +10,10 @@ return new class extends Migration
     {
         Schema::create('warning_letters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
-            $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
-            $table->foreignId('violation_id')->constrained('violations')->cascadeOnDelete();
+            //perlu hapus casecadeOnDelete:
+            $table->foreignId('student_id')->constrained('students')->restrictOnDelete();
+            $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
+            $table->foreignId('violation_id')->constrained('violations')->restrictOnDelete();
             $table->string('letter_number', 100);
             $table->string('warning_level', 50);
             $table->date('issue_date');

@@ -10,9 +10,9 @@ return new class extends Migration
     {
         Schema::create('subject_teachers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
-            $table->foreignId('study_group_id')->constrained('study_groups')->cascadeOnDelete();
-            $table->foreignId('subject_id')->constrained('subjects')->cascadeOnDelete();
+            $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
+            $table->foreignId('study_group_id')->constrained('study_groups')->restrictOnDelete();
+            $table->foreignId('subject_id')->constrained('subjects')->restrictOnDelete();
             $table->timestamps();
         });
     }
