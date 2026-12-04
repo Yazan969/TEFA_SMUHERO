@@ -79,4 +79,27 @@ class AuthController extends Controller
             ], 500);
         }
     }
+
+    // Logout
+    public function logout()
+    {
+        try {
+            auth('api')->logout();
+
+            return response()->json([
+                'meta' => [
+                    'code' => 200,
+                    'status' => 'success',
+                    'message' => 'Logout berhasil!',
+                ],
+            ], 200);
+
+        } catch (\Exception $e) {
+            Log::error('Logout error: ' . $e->getMessage());
+
+            return response()->json([
+                'message' => 'Terjadi kesalahan saat logout',
+            ], 500);
+        }
+    }
 }
