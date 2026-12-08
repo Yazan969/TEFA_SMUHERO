@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('score_ledgers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_score_id')->constrained('student_scores')->cascadeOnDelete();
-            $table->foreignId('learning_achievement_id')->constrained('learning_achievements')->cascadeOnDelete();
+            $table->foreignId('student_score_id')->constrained('student_scores')->restrictOnDelete();
+            $table->foreignId('learning_achievement_id')->constrained('learning_achievements')->restrictOnDelete();
             $table->timestamps();
         });
     }

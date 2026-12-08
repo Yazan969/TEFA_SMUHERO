@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('teachers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->unique()->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')->unique()->constrained('users')->restrictOnDelete();
             $table->string('employee_number', 50)->unique();
             $table->string('name', 150);
             $table->string('gender', 20);
