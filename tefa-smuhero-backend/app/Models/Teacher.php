@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Teacher extends Model
 {
@@ -15,10 +16,10 @@ class Teacher extends Model
         'employee_number',
         'name',
         'gender',
-        'birth_place',
+        'birth_place',  
         'birth_date',
         'phone_number',
-        'status',
+        'status'
     ];
 
     public function user()
