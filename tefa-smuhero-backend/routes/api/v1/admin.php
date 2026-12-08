@@ -1,8 +1,8 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\Admin\Classes\ClassController;
+use App\Http\Controllers\Api\V1\Admin\AcademicYears\AcademicYearController;
 
 // Mengelompokkan seluruh endpoint API V1 khusus Admin.
 Route::prefix('v1/admin')->middleware('auth:sanctum')->group(function () {
@@ -23,4 +23,12 @@ Route::prefix('v1/admin')->middleware('auth:sanctum')->group(function () {
             'update',  // Memperbarui data kelas berdasarkan ID.
             'destroy', // Menghapus data kelas berdasarkan ID.
         ]);
+
+    // Routing untuk CRUD tahun ajaran.
+    Route::apiResource('academic-years', AcademicYearController::class)
+        ->parameters(['academic-years' => 'id'])
+        ->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    // Routing untuk mengaktifkan tahun ajaran.
+    Route::patch('academic-years/{id}/activate', [AcademicYearController::class, 'activate']);
 });
