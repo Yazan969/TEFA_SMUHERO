@@ -42,14 +42,4 @@ class ClassService
         return $this->classRepository->update($id, $data);
     }
 
-    // Menghapus kelas berdasarkan ID.
-    public function deleteClass(int $id): bool
-    {
-        // Memastikan kelas tersedia sebelum dihapus.
-        if (!$this->classRepository->find($id)) {
-            return false;
-        }
-
-        return $this->classRepository->delete($id);
-    }
 }
