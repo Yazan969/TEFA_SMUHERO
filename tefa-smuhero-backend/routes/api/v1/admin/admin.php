@@ -1,11 +1,13 @@
+
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AcademicYears\AcademicYearController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\Admin\Classes\ClassController;
-use App\Http\Controllers\Api\V1\Admin\AcademicYears\AcademicYearController;
+use App\Http\Controllers\Api\V1\Admin\Teachers\TeacherController;
 
 // Mengelompokkan seluruh endpoint API V1 khusus Admin.
-Route::prefix('v1/admin')->middleware('auth:sanctum')->group(function () {
+Route::prefix('v1/admin')->middleware(['auth:sanctum', 'role:admin'])->group(function () {
 
     // Mendaftarkan seluruh route untuk pengelolaan kelas.
     Route::apiResource('classes', ClassController::class)
@@ -17,11 +19,27 @@ Route::prefix('v1/admin')->middleware('auth:sanctum')->group(function () {
 
         // Menentukan operasi CRUD yang tersedia.
         ->only([
-            'index',   // Menampilkan seluruh data kelas.
-            'store',   // Menambahkan data kelas baru.
-            'show',    // Menampilkan detail kelas berdasarkan ID.
-            'update',  // Memperbarui data kelas berdasarkan ID.
-            'destroy', // Menghapus data kelas berdasarkan ID.
+            'index',
+            'store',
+            'show',
+            'update',
+            'destroy',
+        ]);
+
+    Route::apiResource('teachers', TeacherController::class)
+
+        // Mengubah parameter URL default {teachers} menjadi {id}.
+        ->parameters([
+            'teachers' => 'id',
+        ])
+
+        // Menentukan operasi CRUD yang tersedia.
+        ->only([
+            'index',
+            'store',
+            'show',
+            'update',
+            'destroy',
         ]);
 
     // Routing untuk CRUD tahun ajaran.
