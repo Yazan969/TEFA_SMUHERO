@@ -5,9 +5,15 @@ namespace App\Providers;
 // Mengimpor Interface Repository.
 use App\Interfaces\Repositories\Academic\ClassRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
+
+// Mengimpor implementasi Repository.
+use App\Repositories\Academic\TeacherRepository;
+use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
+
 // Mengimpor implementasi Repository.
 use App\Repositories\Academic\ClassRepository;
-use App\Repositories\Academic\TeacherRepository;
+use App\Repositories\Academic\AcademicYearRepository;
+
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -22,6 +28,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             TeacherRepositoryInterface::class,
             TeacherRepository::class
+        );
+
+        $this->app->bind(
+            AcademicYearRepositoryInterface::class,
+            AcademicYearRepository::class
         );
     }
 

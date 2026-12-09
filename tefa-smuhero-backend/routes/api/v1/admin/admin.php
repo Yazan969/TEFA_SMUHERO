@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AcademicYears\AcademicYearController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\Admin\Classes\ClassController;
 use App\Http\Controllers\Api\V1\Admin\Teachers\TeacherController;
@@ -17,7 +18,12 @@ Route::prefix('v1/admin')->middleware(['auth:sanctum', 'role:admin'])->group(fun
         ])
 
         // Menentukan operasi CRUD yang tersedia.
-        ->only(['index', 'store', 'show', 'update','destroy',
+        ->only([
+            'index',
+            'store',
+            'show',
+            'update',
+            'destroy',
         ]);
 
     Route::apiResource('teachers', TeacherController::class)
@@ -28,7 +34,19 @@ Route::prefix('v1/admin')->middleware(['auth:sanctum', 'role:admin'])->group(fun
         ])
 
         // Menentukan operasi CRUD yang tersedia.
-        ->only(['index', 'store', 'show', 'update','destroy',
+        ->only([
+            'index',
+            'store',
+            'show',
+            'update',
+            'destroy',
         ]);
 
+    // Routing untuk CRUD tahun ajaran.
+    Route::apiResource('academic-years', AcademicYearController::class)
+        ->parameters(['academic-years' => 'id'])
+        ->only(['index', 'store', 'show', 'update', 'destroy']);
+
+    // Routing untuk mengaktifkan tahun ajaran.
+    Route::patch('academic-years/{id}/activate', [AcademicYearController::class, 'activate']);
 });
