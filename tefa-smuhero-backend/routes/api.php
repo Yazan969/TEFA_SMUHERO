@@ -1,12 +1,15 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\V1\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
-//mengambil data user yang sedang login
+
+// Mengambil data user yang sedang login
 Route::get('/user', function (Request $request) {
     return $request->user();
-})->middleware('auth:scantum');
+})->middleware('auth:sanctum');
 
-//membuat seluru route admin API V1
+// Membuat seluruh route admin API V1
 require __DIR__ . '/api/v1/admin.php';
+require __DIR__ . '/api/v1/auth.php';
