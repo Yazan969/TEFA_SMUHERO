@@ -74,20 +74,4 @@ class ClassController extends Controller
             'data' => $updatedClass,
         ], 200);
     }
-
-    // Menghapus kelas berdasarkan ID.
-    public function destroy(int $id): JsonResponse
-    {
-        $deleted = $this->classService->deleteClass($id);
-
-        if (!$deleted) {
-            return response()->json([
-                'message' => 'Kelas Tidak Ditemukan',
-            ], 404);
-        }
-
-        return response()->json([
-            'message' => 'Berhasil Menghapus Kelas',
-        ], 200);
-    }
 }

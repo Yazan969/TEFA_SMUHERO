@@ -2,11 +2,19 @@
 
 namespace App\Interfaces\Repositories\Academic;
 
-use App\Interfaces\Base\BaseInterface;
+use App\Interfaces\Base\GetAllInterface;
+use App\Interfaces\Base\FindInterface;
+use App\Interfaces\Base\CreateInterface;
+use App\Interfaces\Base\UpdateInterface;
 
-// Kontrak khusus Repository Kelas.
-// Seluruh method CRUD dasar diwarisi dari BaseInterface.
-interface ClassRepositoryInterface extends BaseInterface
+
+//kontark khusu untuk repository kelas
+//hanya mewarisi operasi yang di butuhkan oleh fitur kelas
+interface ClassRepositoryInterface extends
+    GetAllInterface,
+    FindInterface,
+    CreateInterface,
+    UpdateInterface
 {
     //
 }
