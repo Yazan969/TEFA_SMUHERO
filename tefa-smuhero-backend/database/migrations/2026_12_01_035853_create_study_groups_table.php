@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('study_groups', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('school_class_id')->constrained('school_classes')->cascadeOnDelete();
-            $table->foreignId('semester_id')->constrained('semesters')->cascadeOnDelete();
+            $table->foreignId('school_class_id')->constrained('school_classes')->restrictOnDelete();
+            $table->foreignId('semester_id')->constrained('semesters')->restrictOnDelete();
             $table->string('name', 100);
             $table->integer('capacity');
             $table->string('status', 30);

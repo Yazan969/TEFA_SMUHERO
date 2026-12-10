@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('report_cards', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
-            $table->foreignId('study_group_id')->constrained('study_groups')->cascadeOnDelete();
+            $table->foreignId('student_id')->constrained('students')->restrictOnDelete();
+            $table->foreignId('study_group_id')->constrained('study_groups')->restrictOnDelete();
             $table->text('homeroom_notes');
             $table->string('status', 30);
             $table->timestamps();

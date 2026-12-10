@@ -10,8 +10,9 @@ return new class extends Migration
     {
         Schema::create('homeroom_teachers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
-            $table->foreignId('study_group_id')->constrained('study_groups')->cascadeOnDelete();
+            //perlu hapus casecadeOnDelete:
+            $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
+            $table->foreignId('study_group_id')->constrained('study_groups')->restrictOnDelete();
             $table->date('assigned_date');
             $table->date('ended_date')->nullable();
             $table->string('status', 30);

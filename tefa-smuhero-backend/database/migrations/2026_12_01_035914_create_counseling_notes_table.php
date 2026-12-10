@@ -10,9 +10,10 @@ return new class extends Migration
     {
         Schema::create('counseling_notes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('student_id')->constrained('students')->cascadeOnDelete();
-            $table->foreignId('violation_id')->constrained('violations')->cascadeOnDelete();
-            $table->foreignId('teacher_id')->constrained('teachers')->cascadeOnDelete();
+            //perlu hapus casecadeOnDelete:
+            $table->foreignId('student_id')->constrained('students')->restrictOnDelete();
+            $table->foreignId('violation_id')->constrained('violations')->restrictOnDelete();
+            $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
             $table->date('date');
             $table->text('notes');
             $table->text('follow_up');

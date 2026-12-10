@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('report_card_details', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('report_card_id')->constrained('report_cards')->cascadeOnDelete();
-            $table->foreignId('subject_id')->constrained('subjects')->cascadeOnDelete();
+            $table->foreignId('report_card_id')->constrained('report_cards')->restrictOnDelete();
+            $table->foreignId('subject_id')->constrained('subjects')->restrictOnDelete();
             $table->decimal('final_score', 5, 2);
             $table->text('achievement_description');
             $table->timestamps();
