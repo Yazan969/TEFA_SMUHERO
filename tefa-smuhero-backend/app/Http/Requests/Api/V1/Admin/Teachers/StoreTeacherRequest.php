@@ -26,7 +26,7 @@ class StoreTeacherRequest extends FormRequest
 
             // Validasi profil guru.
             'teacher' => ['required', 'array'],
-            'teacher.employee_number' => ['required', 'string', 'max:50', 'unique:teacher,employee_number'],
+            'teacher.employee_number' => ['required', 'string', 'max:50', 'unique:teachers,employee_number'],
             'teacher.name' => ['required', 'string', 'max:150'],
             'teacher.gender' => ['required','string', 'max:20'],
             'teacher.birth_place' => ['nullable', 'string', 'max:100'],
