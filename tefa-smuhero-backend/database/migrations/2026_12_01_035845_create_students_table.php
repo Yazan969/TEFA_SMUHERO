@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table->string('student_number', 50)->unique();
-            $table->string('national_student_number', 50)->unique();
+            $table->string('student_number')->unique();
+            $table->string('national_student_number')->unique();
             $table->string('name', 150);
             $table->string('gender', 20);
             $table->string('birth_place', 100);

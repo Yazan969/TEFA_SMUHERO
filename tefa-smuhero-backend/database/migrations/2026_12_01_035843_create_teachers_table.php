@@ -14,8 +14,8 @@ return new class extends Migration
             $table->string('employee_number', 50)->unique();
             $table->string('name', 150);
             $table->string('gender', 20);
-            $table->string('birth_place', 100)->nullable();
-            $table->date('birth_date')->nullable();
+            $table->string('birth_place', 100);
+            $table->date('birth_date');
             $table->string('phone_number', 30);
             $table->string('status', 30);
             $table->timestamps();

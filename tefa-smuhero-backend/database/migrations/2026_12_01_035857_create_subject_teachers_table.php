@@ -13,6 +13,7 @@ return new class extends Migration
             $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
             $table->foreignId('study_group_id')->constrained('study_groups')->restrictOnDelete();
             $table->foreignId('subject_id')->constrained('subjects')->restrictOnDelete();
+            $table->string('status', 30);
             $table->timestamps();
         });
     }
