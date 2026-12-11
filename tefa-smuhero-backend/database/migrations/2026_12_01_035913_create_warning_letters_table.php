@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('warning_level', 50);
             $table->date('issue_date');
             $table->text('description');
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }

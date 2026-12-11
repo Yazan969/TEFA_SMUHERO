@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('majors', function (Blueprint $table) {
             $table->id();
             $table->string('major_name');
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }

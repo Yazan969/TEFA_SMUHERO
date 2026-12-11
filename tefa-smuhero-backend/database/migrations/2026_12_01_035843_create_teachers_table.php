@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('birth_place', 100);
             $table->date('birth_date');
             $table->string('phone_number', 30);
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }

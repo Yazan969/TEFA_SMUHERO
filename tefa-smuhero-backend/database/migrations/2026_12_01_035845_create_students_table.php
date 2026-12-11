@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('address');
             $table->string('phone_number', 30);
             $table->string('parent_name', 150);
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }

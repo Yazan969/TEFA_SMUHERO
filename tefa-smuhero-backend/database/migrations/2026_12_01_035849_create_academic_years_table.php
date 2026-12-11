@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->date('start_date');
             $table->date('end_date');
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }

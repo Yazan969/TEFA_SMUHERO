@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('code', 30)->unique();
             $table->string('name', 100);
             $table->string('category', 50);
-            $table->string('status', 30);
+            $table->string('status', 30)->default('active');
             $table->timestamps();
         });
     }
