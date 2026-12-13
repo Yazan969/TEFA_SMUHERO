@@ -8,6 +8,8 @@ use App\Models\Counseling\CounselingNote;
 
 class Student extends Model
 {
+    protected $table = 'students';
+    
     protected $fillable = [
         'student_number',
         'national_student_number',

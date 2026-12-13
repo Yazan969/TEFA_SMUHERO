@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    //perlu konfirmasi isi kolom
     public function up(): void
     {
         Schema::create('semesters', function (Blueprint $table) {

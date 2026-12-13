@@ -8,6 +8,8 @@ use App\Models\Assessment\AssessmentComponent;
 
 class StudentScore extends Model
 {
+    protected $table = 'student_scores';
+    
     protected $fillable = [
         'student_id',
         'assessment_component_id',
