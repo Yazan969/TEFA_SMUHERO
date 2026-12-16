@@ -9,7 +9,9 @@ use App\Repositories\Academic\SubjectRepository;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Repositories\Academic\TeacherRepository;
 use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
+use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
 use App\Repositories\Academic\AcademicYearRepository;
+use App\Repositories\Academic\StudentRepository;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,6 +34,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             TeacherRepositoryInterface::class,
             TeacherRepository::class
+        );
+
+        $this->app->bind(
+            StudentRepositoryInterface::class,
+            StudentRepository::class
         );
 
         $this->app->bind(

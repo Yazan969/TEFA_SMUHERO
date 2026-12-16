@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('v1/admin')
     ->middleware(['auth:sanctum', 'role:admin'])
     ->group(function () {
-        require __DIR__ . '/student.php';
+        require __DIR__ . '/students.php';
         require __DIR__ . '/teachers.php';
         require __DIR__ . '/classes.php';
         require __DIR__ . '/subjects.php';

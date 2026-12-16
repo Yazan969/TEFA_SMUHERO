@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Repositories\Academic;
 
 use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
@@ -9,18 +10,8 @@ use Override;
 
 class StudentRepository extends BaseRepository implements StudentRepositoryInterface
 {
-    
     public function __construct()
     {
-	return parent::__construct(new Student());
-    }
-    
-    public function findStudentByStudentNumber(string $studentNumber): ?Student
-    {
-        return $this->model
-        ->newQuery()
-        ->where('student_number', $studentNumber)
-        ->first();
+        return parent::__construct(new Student());
     }
 }
-?>
