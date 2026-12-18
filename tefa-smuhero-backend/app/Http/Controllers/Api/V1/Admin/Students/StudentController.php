@@ -31,7 +31,7 @@ class StudentController extends Controller
         if (!$data) {
             return response()->json([
                 'message' => 'Data Siswa tidak ditemukan'
-            ]);
+            ], 404);
         }
 
         return response()->json([
@@ -41,9 +41,8 @@ class StudentController extends Controller
     }
     public function store(StoreStudentRequest $request): JsonResponse
     {
-        $data = $request->validated();
 
-        $this->studentService->createStudent($data);
+        $data = $this->studentService->createStudent($request->validated());
 
         return response()->json([
             'message' => 'Data Siswa telah tambahkan',
@@ -57,7 +56,7 @@ class StudentController extends Controller
         if (!$data) {
             return response()->json([
                 'message' => 'Data Siswa tidak ditemukan'
-            ]);
+            ], 404);
         }
 
         return response()->json([
@@ -72,7 +71,7 @@ class StudentController extends Controller
         if (!$data) {
             return response()->json([
                 'message' => 'Data Siswa tidak ditemukan'
-            ]);
+            ], 404);
         }
 
         return response()->json([

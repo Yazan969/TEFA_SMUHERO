@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Interfaces\Repositories\Academic\ClassRepositoryInterface;
+use App\Interfaces\Repositories\Academic\SemesterRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
 use App\Repositories\Academic\ClassRepository;
 use App\Repositories\Academic\SubjectRepository;
@@ -11,6 +12,7 @@ use App\Repositories\Academic\TeacherRepository;
 use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
 use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
 use App\Repositories\Academic\AcademicYearRepository;
+use App\Repositories\Academic\SemesterRepository;
 use App\Repositories\Academic\StudentRepository;
 use Illuminate\Support\ServiceProvider;
 
@@ -44,6 +46,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             AcademicYearRepositoryInterface::class,
             AcademicYearRepository::class
+        );
+
+        $this->app->bind(
+            SemesterRepositoryInterface::class,
+            SemesterRepository::class
         );
     }
 

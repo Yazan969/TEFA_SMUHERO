@@ -5,8 +5,6 @@ namespace App\Repositories\Academic;
 use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
 use App\Models\Academic\Student;
 use App\Repositories\BaseRepository;
-use Illuminate\Database\Eloquent\Model;
-use Override;
 
 class StudentRepository extends BaseRepository implements StudentRepositoryInterface
 {

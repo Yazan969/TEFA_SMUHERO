@@ -24,7 +24,7 @@ class StoreStudentRequest extends FormRequest
             'address' => ['required', 'string'],
             'phone_number' => ['required', 'string', 'max:30'],
             'parent_name' => ['required', 'string', 'max:150'],
-            'status' => ['nullable', 'string', 'max:30', Rule::in(['active', 'inactive'])]
+            'status' => ['sometimes', 'string', 'max:30', Rule::in(['active', 'inactive'])]
         ];
     }
 
