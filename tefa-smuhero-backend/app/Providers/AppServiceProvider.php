@@ -13,6 +13,8 @@ use App\Repositories\Academic\TeacherRepository;
 use App\Repositories\Academic\AcademicYearRepository;
 
 use Illuminate\Support\ServiceProvider;
+use App\Interfaces\Repositories\Academic\PositionRepositoryInterface;
+use App\Repositories\Academic\PositionRepository;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -41,6 +43,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             AcademicYearRepositoryInterface::class,
             AcademicYearRepository::class
+        );
+        $this->app->bind(
+            PositionRepositoryInterface::class,
+            PositionRepository::class
         );
     }
 

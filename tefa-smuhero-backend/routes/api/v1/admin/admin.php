@@ -19,4 +19,5 @@ Route::prefix('v1/admin')
 
         // Memanggil route khusus pengelolaan tahun ajaran.
         require __DIR__ . '/academic-years.php';
+        require __DIR__ . '/positions.php';
     });
