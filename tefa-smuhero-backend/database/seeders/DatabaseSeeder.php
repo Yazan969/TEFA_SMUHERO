@@ -2,26 +2,37 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         // Membuat role admin dan guru.
         $this->call(RoleSeeder::class);
 
-        // Membuat akun pengujian.
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Membuat akun administrator.
+        $this->call(AdminSeeder::class);
+
+        // Membuat data master jabatan.
+        $this->call(PositionSeeder::class);
+
+        // Membuat akun dan profil guru.
+        $this->call(TeacherSeeder::class);
+
+        // Membuat riwayat penugasan jabatan guru.
+        $this->call(TeacherPositionSeeder::class);
+
+        // Membuat data siswa.
+        $this->call(StudentSeeder::class);
+
+        // Membuat data mata pelajaran.
+        $this->call(SubjectSeeder::class);
+
+        // Membuat data tahun ajaran.
+        $this->call(AcademicYearSeeder::class);
+
+        // Membuat semester berdasarkan tahun ajaran.
+        $this->call(SemesterSeeder::class);
     }
 }

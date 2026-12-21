@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        //belum ada kolom status
         Schema::create('assessment_components', function (Blueprint $table) {
             $table->id();
             $table->foreignId('subject_teacher_id')->constrained('subject_teachers')->restrictOnDelete();
