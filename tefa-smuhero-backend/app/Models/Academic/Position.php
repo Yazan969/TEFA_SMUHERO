@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Position extends Model
 {
+    protected $table = 'positions';
 
         // Menentukan kolom yang boleh diisi melalui mass assignment.
     protected $fillable = [

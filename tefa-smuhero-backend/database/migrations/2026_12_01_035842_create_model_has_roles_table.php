@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('model_has_roles', function (Blueprint $table) {
-            $table->foreignId('role_id')->constrained('roles')->cascadeOnDelete();
+            $table->foreignId('role_id')->constrained('roles')->restrictOnDelete();
             $table->string('model_type', 255);
             $table->unsignedBigInteger('model_id');
 

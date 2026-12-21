@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TeacherPosition extends Model
 {
+    protected $table = 'teacher_positions';
+    
     // Menentukan kolom yang boleh diisi melalui mass assignment.
     protected $fillable = [
         'teacher_id',

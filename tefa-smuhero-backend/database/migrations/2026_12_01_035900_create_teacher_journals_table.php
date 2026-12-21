@@ -12,10 +12,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('schedule_id')->constrained('schedules')->restrictOnDelete();
             $table->date('date');
-            $table->text('topic');
-            $table->text('activity');
-            $table->text('notes');
-            $table->string('status', 30);
+            $table->string('activity_title', 30);
+            $table->text('activity_detail');
+            $table->string('notes')->nullable();
+            $table->string('status');
             $table->timestamps();
         });
     }
