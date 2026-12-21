@@ -12,7 +12,6 @@ class StoreSemesterRequest extends FormRequest
         return true;
     }
 
-    //perlu peninjauan karna enum
     public function rules(): array
     {
         return [

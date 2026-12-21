@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Api\V1\Admin\Students;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Admin\Students\StoreStudentRequest;
 use App\Http\Requests\Api\V1\Admin\Students\UpdateStudentRequest;
-use App\Http\Requests\Api\V1\Admin\Teachers\UpdateTeacherRequest;
-use App\Models\Academic\Student;
 use App\Services\Academic\StudentService;
 use Illuminate\Http\JsonResponse;
 

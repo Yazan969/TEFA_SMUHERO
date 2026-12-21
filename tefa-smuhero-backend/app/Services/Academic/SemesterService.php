@@ -1,12 +1,15 @@
 <?php
+
 namespace App\Services\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use App\Interfaces\Repositories\Academic\SemesterRepositoryInterface;
 use App\Models\Academic\Semester;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
-class SemesterService{
+class SemesterService
+{
 
     public function __construct(
         protected SemesterRepositoryInterface $semesterRepository
@@ -22,14 +25,14 @@ class SemesterService{
     }
     public function createSemester(array $data): Semester
     {
-        $data['status'] = 'inactive';
+        $data['status'] = StatusEnum::Inactive;
         return $this->semesterRepository->create($data);
     }
     public function updateSemester(int|string $id, array $data): ?Semester
     {
-        $student = $this->semesterRepository->find($id);
+        $exist = $this->semesterRepository->find($id);
 
-        if(!$student){
+        if (!$exist) {
             return null;
         }
 
@@ -37,41 +40,27 @@ class SemesterService{
     }
     public function deleteSemester(int|string $id): bool
     {
-        $student = $this->semesterRepository->find($id);
+        $exist = $this->semesterRepository->find($id);
 
-        if(!$student){
+        if (!$exist) {
             return false;
         }
 
         return $this->semesterRepository->delete($id);
     }
 
-    public function activate(int $id): ?Semester
+    public function activateSemester(int|string $id): ?Semester
     {
-        return DB::transaction(function() use($id){
-            $exist = $this->semesterRepository->find($id);
+        $semesterTarget = $this->semesterRepository->find($id);
 
-            if(!$exist){
-                return null;
-            }
+        if (!$semesterTarget) {
+            return null;
+        }
 
-            foreach($this->semesterRepository->getAll() as $semester){
-                if(
-                    $semester->id !== $id &&
-                    $semester->status === 'active'
-                ){
-                    $this->semesterRepository->update(
-                        $semester->id,
-                        ['status' => 'inactive']
-                    );
-                }
-            }
+        return DB::transaction(function () use ($id) {
+            $this->semesterRepository->inactivateOtherSemester($id);
 
-            return $this->semesterRepository->update(
-                $id,
-                ['status' => 'active']
-            );
-        });
+            return $this->semesterRepository->update($id, ['status' => StatusEnum::Active->value]);
+    });
     }
 }
-?>

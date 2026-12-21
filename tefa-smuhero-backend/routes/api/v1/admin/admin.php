@@ -13,4 +13,5 @@ Route::prefix('v1/admin')
         require __DIR__ . '/academic-years.php';
         require __DIR__ . '/semesters.php';
         require __DIR__ . '/study-group.php';
+        require __DIR__ . '/positions.php';
     });
