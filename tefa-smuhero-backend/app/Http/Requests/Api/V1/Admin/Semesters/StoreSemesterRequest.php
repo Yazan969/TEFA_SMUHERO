@@ -11,12 +11,13 @@ class StoreSemesterRequest extends FormRequest
     {
         return true;
     }
+
+    //perlu peninjauan karna enum
     public function rules(): array
     {
         return [
             'academic_year_id' => ['required', 'integer', 'exists:academic_years,id'],
-            'name' => ['required', 'string', 'max:50'],
-            'status' => ['sometimes', 'string', 'max:30'], // atau Rule::enum(SemesterStatus::class) jika pakai Enum
+            'name' => ['required', 'string', 'max:50']
         ];
     }
 }

@@ -80,7 +80,7 @@ class SemesterController extends Controller
     }
     public function activate(int|string $id): JsonResponse
     {
-        $data = $this->semesterService->activate($id);
+        $data = $this->semesterService->activateSemester($id);
 
         if(!$data){
             return response()->json([

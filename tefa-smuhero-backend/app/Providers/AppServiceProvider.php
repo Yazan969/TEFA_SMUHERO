@@ -4,13 +4,16 @@ namespace App\Providers;
 
 use App\Interfaces\Repositories\Academic\ClassRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SemesterRepositoryInterface;
+use App\Interfaces\Repositories\Academic\StudyGroupRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
 use App\Repositories\Academic\ClassRepository;
+use App\Repositories\Academic\StudyGroupRepository;
 use App\Repositories\Academic\SubjectRepository;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Repositories\Academic\TeacherRepository;
 use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
 use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
+use App\Models\StudyGroup;
 use App\Repositories\Academic\AcademicYearRepository;
 use App\Repositories\Academic\SemesterRepository;
 use App\Repositories\Academic\StudentRepository;
@@ -51,6 +54,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             SemesterRepositoryInterface::class,
             SemesterRepository::class
+        );
+
+        $this->app->bind(
+            StudyGroupRepositoryInterface::class,
+            StudyGroupRepository::class
         );
     }
 

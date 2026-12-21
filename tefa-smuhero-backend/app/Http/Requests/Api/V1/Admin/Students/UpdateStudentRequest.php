@@ -12,9 +12,10 @@ class UpdateStudentRequest extends FormRequest
         return true;
     }
 
+    //perlu peninjauan karna enum
     public function rules(): array
     {
-        $studentId = $this->route('student') ?? $this->route('id');
+        $studentId = $this->route('id');
 
         return [
             'student_number' => [

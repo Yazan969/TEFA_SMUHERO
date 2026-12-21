@@ -15,6 +15,8 @@ return new class extends Migration
             $table->integer('capacity');
             $table->string('status');
             $table->timestamps();
+
+            $table->unique('school_class_id', 'semester_id');
         });
     }
 
