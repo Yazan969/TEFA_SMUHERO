@@ -2,14 +2,14 @@
 
 namespace App\Models\Academic;
 
+use App\Models\Assessment\AssessmentComponent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use App\Models\Assessment\AssessmentComponent;
 
 class StudentScore extends Model
 {
     protected $table = 'student_scores';
-    
+
     protected $fillable = [
         'student_id',
         'assessment_component_id',
