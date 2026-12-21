@@ -13,9 +13,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('academic_year_id')->constrained('academic_years')->restrictOnDelete();
             $table->string('name', 50);
-            $table->string('status', 30)->default('active');
+            $table->string('status');
             $table->timestamps();
+
+        $table->unique(['academic_year_id', 'name']);
         });
+
     }
 
     public function down(): void

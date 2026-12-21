@@ -8,6 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
+        //belum ada kolom status
         Schema::create('violations', function (Blueprint $table) {
             $table->id();
             $table->text('name');

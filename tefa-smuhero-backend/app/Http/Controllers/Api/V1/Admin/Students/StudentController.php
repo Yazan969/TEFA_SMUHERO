@@ -3,20 +3,79 @@
 namespace App\Http\Controllers\Api\V1\Admin\Students;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Api\V1\Admin\Teachers\StoreTeacherRequest;
+use App\Http\Requests\Api\V1\Admin\Students\StoreStudentRequest;
+use App\Http\Requests\Api\V1\Admin\Students\UpdateStudentRequest;
 use App\Http\Requests\Api\V1\Admin\Teachers\UpdateTeacherRequest;
-use App\Services\Academic\TeacherService;
+use App\Models\Academic\Student;
+use App\Services\Academic\StudentService;
 use Illuminate\Http\JsonResponse;
 
 class StudentController extends Controller
 {
     public function __construct(
-    // protected Siswarepo
-    )
-    {}
-    public function index(){
-        
-        
-        // return $this->getAllStudent
+        protected StudentService $studentService
+    ) {}
+    public function index(): JsonResponse
+    {
+        $data = $this->studentService->getAllStudents();
+
+        return response()->json([
+            'message' => 'Berhasil mengambil data Siswa',
+            'data' => $data
+        ], 200);
+    }
+    public function show(int|string $id): JsonResponse
+    {
+        $data = $this->studentService->getStudentById($id);
+
+        if (!$data) {
+            return response()->json([
+                'message' => 'Data Siswa tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Berhasil mengambil data Siswa',
+            'data' => $data
+        ], 200);
+    }
+    public function store(StoreStudentRequest $request): JsonResponse
+    {
+
+        $data = $this->studentService->createStudent($request->validated());
+
+        return response()->json([
+            'message' => 'Data Siswa telah tambahkan',
+            'data' => $data
+        ], 201);
+    }
+    public function update(UpdateStudentRequest $request, int|string $id): JsonResponse
+    {
+        $data = $this->studentService->updateStudent($id, $request->validated());
+
+        if (!$data) {
+            return response()->json([
+                'message' => 'Data Siswa tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Data Siswa telah diupdate',
+            'data' => $data
+        ], 200);
+    }
+    public function destroy(int|string $id): JsonResponse
+    {
+        $data = $this->studentService->deleteStudent($id);
+
+        if (!$data) {
+            return response()->json([
+                'message' => 'Data Siswa tidak ditemukan'
+            ], 404);
+        }
+
+        return response()->json([
+            'message' => 'Data Siswa telah dihapus'
+        ], 200);
     }
 }

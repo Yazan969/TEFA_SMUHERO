@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('position_id')->constrained('positions')->restrictOnDelete();
             $table->date('assigned_at');
             $table->date('ended_at')->nullable();
-            $table->string('status', 30)->default('active');
+            $table->string('status');
             $table->timestamps();
         });
     }
