@@ -22,7 +22,7 @@ class StudyGroupController extends Controller
         return response()->json([
             'message' => 'Berhasil mengambil data Rombel',
             'data' => $data
-        ]);
+        ], 200);
     }
     public function show(int|string $id): JsonResponse
     {
@@ -31,13 +31,13 @@ class StudyGroupController extends Controller
         if(!$data){
             return response()->json([
                 'message' => 'Rombel tidak ditemukan'
-            ]);
+            ], 404);
         }
 
         return response()->json([
             'message' => 'Berhasil mengambil data Rombel',
             'data' => $data
-        ]);
+        ], 200);
     }
     public function store(storeStudyGroupRequest $request): JsonResponse
     {
@@ -46,7 +46,7 @@ class StudyGroupController extends Controller
         return response()->json([
             'message' => 'Data Rombel berhasil ditambahkan',
             'data' => $data
-        ]);
+        ], 201);
     }
     public function update(int|string $id, updateStudyGroupRequest $request): JsonResponse
     {
@@ -55,13 +55,13 @@ class StudyGroupController extends Controller
         if(!$data){
             return response()->json([
             'message' => 'Data Rombel tidak ditemukan'
-        ]);
+        ], 404);
         }
 
         return response()->json([
             'message' => 'Data Rombel berhasil diupdate',
             'data' => $data
-        ]);
+        ], 200);
     }
     public function destroy(int|string $id): JsonResponse
     {
@@ -71,13 +71,13 @@ class StudyGroupController extends Controller
             return response()->json([
             'message' => 'Data Rombel tidak ditemukan',
             'data' => $data
-        ]);
+        ], 404);
         }
 
         return response()->json([
             'message' => 'Data Rombel berhasil ditambahkan',
             'data' => $data
-        ]);
+        ], 200);
     }
     public function activate(int|string $id): JsonResponse
     {
@@ -86,12 +86,12 @@ class StudyGroupController extends Controller
         if(!$data){
             return response()->json([
             'message' => 'Rombel tidak ditemukan'
-        ]);
+        ], 404);
         }
 
         return response()->json([
             'message' => 'Rombel berhasil diaktifkan'
-        ]);
+        ], 200);
     }
     
     public function inactivate(int|string $id): JsonResponse
@@ -101,11 +101,11 @@ class StudyGroupController extends Controller
         if(!$data){
             return response()->json([
             'message' => 'Rombel tidak ditemukan'
-        ]);
+        ], 404);
         }
 
         return response()->json([
             'message' => 'Rombel berhasil dinonaktifkan'
-        ]);
+        ], 200);
     }
 }
