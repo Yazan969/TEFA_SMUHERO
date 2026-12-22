@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -23,7 +24,7 @@ class AuthController extends Controller
             $user = User::create([
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
-                'status' => true,
+                'status' => 'active',
             ]);
 
             $token = $user->createToken(
@@ -136,6 +137,12 @@ class AuthController extends Controller
                 ], 401);
             }
 
+            if ($user->status !== 'active') {
+                return response()->json([
+                    'message' => 'Akun Anda sudah tidak aktif.',
+                ], 403);
+            }
+
             $token = $user->createToken('auth_token')->plainTextToken;
 
             return response()->json([
@@ -178,5 +185,55 @@ class AuthController extends Controller
                 'message' => 'Terjadi kesalahan saat logout',
             ], 500);
         }
+    }
+
+    // Update Profil
+    public function updateProfile(Request $request)
+    {
+        $user = $request->user();
+        $teacher = $user->teacher;
+
+        if (!$teacher) {
+            return response()->json([
+                'message' => 'Profil guru belum tersedia.'
+            ], 404);
+        }
+
+        $validated = $request->validate([
+            'employee_number' => [
+                'sometimes',
+                'required',
+                'string',
+                'unique:teachers,employee_number,' . $teacher->id,
+            ],
+            'name' => ['sometimes', 'required', 'string', 'max:225'],
+            'gender' => ['sometimes', 'required', 'string'],
+            'birth_place' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'birth_date' => ['sometimes', 'nullable', 'date'],
+            'phone_number' => ['sometimes', 'required', 'string', 'max:20'],
+        ]);
+
+        DB::transaction(function () use ($user, $teacher, $validated) {
+            $teacher->update($validated);   
+
+            if (array_key_exists('name', $validated)) {
+                $user->update([
+                    'name' => $validated['name'],
+                ]);
+            }
+        });
+
+        return response()->json([
+            'message' => 'Profil berhasil diperbarui.',
+            'data' => [
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'employee_number' => $teacher->employee_number,
+                'gender' => $teacher->gender,
+                'birth_place' => $teacher->birth_place,
+                'birth_date' => $teacher->birth_date,
+                'phone_number' => $teacher->phone_number,
+            ],
+        ]);
     }
 }
