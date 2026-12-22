@@ -3,16 +3,21 @@
 namespace App\Models\Academic;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-// Model yang merepresentasikan tabel school_classes.
+
+// model yang mempresentasika table School_classes.
 class SchoolClass extends Model
 {
-    // Menentukan nama tabel yang digunakan oleh Model.
-    protected $table = 'school_classes';
-
-    // Menentukan kolom yang boleh diisi melalui mass assignment.
+    // menentukan kolomyang boleh diisi nelalui mass assingment
     protected $fillable = [
         'grade_level',
-        'major',
+        'major_id',
     ];
+
+    // relasi: satu kelas dimiliki oleh satu jurusan.
+    public function major(): BelongsTo
+    {
+        return $this->belongsTo(Major::class, 'major_id');
+    }
 }
