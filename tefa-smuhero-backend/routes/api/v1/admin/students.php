@@ -15,3 +15,13 @@ Route::apiResource('students', StudentController::class)
         'update',
         'destroy',
     ]);
+
+Route::patch(
+    'students/{id}/activate',
+    [StudentController::class,'activateStudent']
+);
+
+Route::patch(
+    'students/{id}/inactivate',
+    [StudentController::class,'inactivateStudent']
+);
