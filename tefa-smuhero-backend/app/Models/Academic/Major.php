@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models\Academic;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Major extends Model
+{
+    // nama tabel yang digunakan
+    protected $table = 'majors';
+
+    // kolom yang boleh diisi melalui mass assigment.
+    protected $fillable = [
+        'name',
+        'status',
+    ];
+
+    // relasi: satu jurusan dapat memiliki banyak kelas.
+    public function schoolClasses(): HasMany
+    {
+        return $this->hasMany(SchoolClass::class, 'major_id');
+    }
+}

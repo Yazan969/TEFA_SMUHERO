@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Api\V1\Admin\Classes;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ClassRequest extends FormRequest
 {
@@ -20,10 +21,11 @@ class ClassRequest extends FormRequest
                 'in:X,XI,XII',
             ],
 
-            'major' => [
+            'major_id' => [
                 'required',
-                'string',
-                'max:100',
+                'integer',
+                Rule::exists('majors', 'id')
+                ->where('status', 'active'),
             ],
         ];
     }
