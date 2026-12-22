@@ -87,7 +87,7 @@ class SemesterController extends Controller
             'message' => 'Data Semester tidak ditemukan'
         ], 404);
     }
-    
+
     return response()->json([
         'message' => 'Semester sudah diaktifkan'
     ], 200);

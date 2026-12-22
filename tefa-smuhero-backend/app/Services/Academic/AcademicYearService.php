@@ -2,6 +2,7 @@
 
 namespace App\Services\Academic;
 
+use App\Enums\Academic\AcademicYearStatus;
 use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
 use App\Models\Academic\AcademicYear;
 use Illuminate\Database\Eloquent\Collection;
@@ -30,7 +31,7 @@ class AcademicYearService
     public function createAcademicYear(array $data): AcademicYear
     {
         // Tahun ajaran baru otomatis berstatus inactive.
-        $data['status'] = 'inactive';
+        $data['status'] = AcademicYearStatus::Inactive;
 
         return $this->academicYearRepository->create($data);
     }
@@ -73,11 +74,11 @@ class AcademicYearService
             foreach ($this->academicYearRepository->getAll() as $year) {
                 if (
                     $year->id !== $id &&
-                    $year->status === 'active'
+                    $year->status === AcademicYearStatus::Active
                 ) {
                     $this->academicYearRepository->update(
                         $year->id,
-                        ['status' => 'inactive']
+                        ['status' => AcademicYearStatus::Inactive]
                     );
                 }
             }
@@ -85,7 +86,7 @@ class AcademicYearService
             // Mengaktifkan tahun ajaran yang dipilih.
             return $this->academicYearRepository->update(
                 $id,
-                ['status' => 'active']
+                ['status' => AcademicYearStatus::Active]
             );
         });
     }

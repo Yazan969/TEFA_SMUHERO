@@ -2,14 +2,14 @@
 
 namespace App\Models\Academic;
 
+use App\Models\Counseling\CounselingNote;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use App\Models\Counseling\CounselingNote;
 
 class Student extends Model
 {
     protected $table = 'students';
-    
+
     protected $fillable = [
         'student_number',
         'national_student_number',

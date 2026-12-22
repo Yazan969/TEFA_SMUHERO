@@ -4,7 +4,8 @@ namespace App\Models\Academic;
 
 use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
-use Override;
+use App\Models\Academic\AcademicYear;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Semester extends Model
 {
@@ -16,11 +17,15 @@ class Semester extends Model
         'status'
     ];
 
-    #[Override]
     public function casts()
     {
         return[
             'status' => StatusEnum::class
         ];
+    }
+     // Mengambil tahun ajaran yang dimiliki semester.
+    public function academicYear(): BelongsTo
+    {
+        return $this->belongsTo(AcademicYear::class);
     }
 }
