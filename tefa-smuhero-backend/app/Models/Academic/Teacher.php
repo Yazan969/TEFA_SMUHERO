@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+//perlu konfirmasi kebutuhan
 class Teacher extends Model
 {
+    protected $table = 'teachers';
 
     // Menentukan kolom yang boleh diisi melalui mass assignment.
     protected $fillable = [     

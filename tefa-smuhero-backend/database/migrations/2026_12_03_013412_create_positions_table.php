@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        //belum ada kolom status
         Schema::create('positions', function (Blueprint $table) {
             $table->id();
             $table->string('name', 100);

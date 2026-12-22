@@ -8,11 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
+        //belum ada kolom status
         Schema::create('learning_achievements', function (Blueprint $table) {
             $table->id();
             $table->foreignId('subject_id')->constrained('subjects')->restrictOnDelete();
-            $table->string('code', 50);
-            $table->string('phase', 20);
+            $table->string('code', 50)->unique();
+            $table->string('phase', 30);
             $table->text('description');
             $table->foreignId('semester_id')->constrained('semesters')->restrictOnDelete();
             $table->timestamps();

@@ -2,6 +2,7 @@
 
 namespace App\Models\Academic;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Subject extends Model
@@ -16,4 +17,9 @@ class Subject extends Model
         'category',
         'status',
     ];
+
+    public function activeSubject(Builder $query): Builder
+    {
+        return $query->where('status', 'active');
+    }
 }
