@@ -11,6 +11,6 @@ class StudyGroupRepository extends BaseRepository implements StudyGroupRepositor
 {
     public function __construct()
     {
-        return parent::__construct(new StudyGroup());
+        parent::__construct(new StudyGroup());
     }
 }

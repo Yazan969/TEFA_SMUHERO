@@ -10,6 +10,6 @@ class StudentRepository extends BaseRepository implements StudentRepositoryInter
 {
     public function __construct()
     {
-        return parent::__construct(new Student());
+        parent::__construct(new Student());
     }
 }
