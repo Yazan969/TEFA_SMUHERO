@@ -12,7 +12,7 @@ class Major extends Model
 
     // kolom yang boleh diisi melalui mass assigment.
     protected $fillable = [
-        'name',
+        'major_name',
         'status',
     ];
 
