@@ -47,7 +47,7 @@ class StudentController extends Controller
             'data' => $data
         ], 201);
     }
-    public function update(UpdateStudentRequest $request, int|string $id): JsonResponse
+    public function update(int|string $id, UpdateStudentRequest $request): JsonResponse
     {
         $data = $this->studentService->updateStudent($id, $request->validated());
 
