@@ -17,15 +17,8 @@ class updateStudyGroupRequest extends FormRequest
     }
     public function rules(): array
     {
-        $studyGroupId = $this->route('id');
-
         return [
-            'school_class_id' => [
-                'sometimes',
-                'required',
-                'integer',
-                Rule::unique('study_group', 'school_class_id')->ignore($studyGroupId)
-            ],
+            'school_class_id' => ['sometimes', 'required', 'integer'],
             'semester_id' => ['sometimes', 'required', 'integer'],
             'capacity' => ['sometimes', 'required', 'integer']
         ];

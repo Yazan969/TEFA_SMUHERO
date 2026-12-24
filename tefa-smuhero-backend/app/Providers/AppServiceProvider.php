@@ -6,7 +6,9 @@ use App\Interfaces\Repositories\Academic\ClassRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SemesterRepositoryInterface;
 use App\Interfaces\Repositories\Academic\StudyGroupRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
+use App\Interfaces\Repositories\HomeroomTeacherRepositoryInterface;
 use App\Repositories\Academic\ClassRepository;
+use App\Repositories\Academic\HomeroomTeacherRepository;
 use App\Repositories\Academic\StudyGroupRepository;
 use App\Repositories\Academic\SubjectRepository;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
@@ -72,6 +74,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             TeacherPositionRepositoryInterface::class,
             TeacherPositionRepository::class
+        );
+
+        $this->app->bind(
+            HomeroomTeacherRepositoryInterface::class,
+            HomeroomTeacherRepository::class
         );
     }
 

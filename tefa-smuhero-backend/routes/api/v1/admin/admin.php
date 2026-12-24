@@ -12,7 +12,8 @@ Route::prefix('v1/admin')
         require __DIR__ . '/subjects.php';
         require __DIR__ . '/academic-years.php';
         require __DIR__ . '/semesters.php';
-        require __DIR__ . '/study-group.php';
+        require __DIR__ . '/study-groups.php';
+        require __DIR__ . '/homeroom-teachers.php';
         require __DIR__ . '/positions.php';
         require __DIR__ . '/teacher-positions.php';
     });
