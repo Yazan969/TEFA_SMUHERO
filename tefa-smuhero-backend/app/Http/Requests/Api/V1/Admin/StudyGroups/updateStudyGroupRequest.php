@@ -24,7 +24,7 @@ class updateStudyGroupRequest extends FormRequest
                 'sometimes',
                 'required',
                 'integer',
-                Rule::unique('students', 'school_class_id')->ignore($studyGroupId)
+                Rule::unique('study_group', 'school_class_id')->ignore($studyGroupId)
             ],
             'semester_id' => ['sometimes', 'required', 'integer'],
             'capacity' => ['sometimes', 'required', 'integer']
