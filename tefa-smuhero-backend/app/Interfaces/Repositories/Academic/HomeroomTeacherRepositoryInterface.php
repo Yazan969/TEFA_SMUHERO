@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Interfaces\Repositories;
+namespace App\Interfaces\Repositories\Academic;
 
 use App\Interfaces\Base\BaseInterface;
 

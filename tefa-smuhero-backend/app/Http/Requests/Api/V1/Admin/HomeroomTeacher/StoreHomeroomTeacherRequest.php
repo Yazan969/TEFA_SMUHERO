@@ -17,8 +17,8 @@ class StoreHomeroomTeacherRequest extends FormRequest
         return [
             'teacher_id' => ['required','integer'],
             'study_group_id' => ['required','integer'],
-            'start_date' => ['required', 'date'],
-            'ended_date' => ['required', 'date']
+            'assigned_date' => ['required', 'date'],
+            'ended_date' => ['sometimes', 'required', 'date', 'nullable']
         ];
     }
 }

@@ -1,9 +1,10 @@
 <?php
-use App\Http\Controllers\Api\V1\Homeroom\HomeroomTeacherController;
+
+use App\Http\Controllers\Api\V1\Admin\HomeroomTeachers\HomeroomTeacherController;
 use Illuminate\Support\Facades\Route;
 
-Route::apiResource('homeroom-teacher', HomeroomTeacherController::class)
-->parameters(['homeroom-teacher' => 'id'])
+Route::apiResource('homeroom-teachers', HomeroomTeacherController::class)
+->parameters(['homeroom-teachers' => 'id'])
 ->only([
     'index',
     'show',
@@ -13,11 +14,11 @@ Route::apiResource('homeroom-teacher', HomeroomTeacherController::class)
 ]);
 
 Route::patch(
-    'homeroom-teacher/{id}/activate',
+    'homeroom-teachers/{id}/activate',
     [HomeroomTeacherController::class,'activateTeacher']
 );
 
 Route::patch(
-    'homeroom-teacher/{id}/inactivate',
+    'homeroom-teachers/{id}/inactivate',
     [HomeroomTeacherController::class,'inactivateTeacher']
 );
