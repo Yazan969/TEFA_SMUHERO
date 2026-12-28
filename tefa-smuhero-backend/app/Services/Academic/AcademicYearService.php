@@ -48,10 +48,17 @@ class AcademicYearService
     }
 
     // Menghapus tahun ajaran berdasarkan ID.
-    public function deleteAcademicYear(int $id): bool
+    public function deleteAcademicYear(int $id): ?bool
     {
         // Memastikan tahun ajaran tersedia sebelum dihapus.
-        if (!$this->academicYearRepository->find($id)) {
+        $academicYear = $this->academicYearRepository->find($id);
+
+        if (!$academicYear) {
+            return null;
+        }
+
+        // memeriksa apakah tahun ajaran masih memiliki semester
+        if ($academicYear->semesters()->exists()) {
             return false;
         }
 
