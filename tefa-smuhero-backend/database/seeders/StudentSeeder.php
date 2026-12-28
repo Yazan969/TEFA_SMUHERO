@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\Academic\Student;
 use Illuminate\Database\Seeder;
 
@@ -12,28 +13,40 @@ class StudentSeeder extends Seeder
         // Data siswa dummy untuk pengujian.
         $students = [
             [
-                'student_number' => 'SISWA001',
-                'national_student_number' => '0098765432',
-                'name' => 'Andi Pratama',
-                'gender' => 'male',
-                'birth_place' => 'Banyuwangi',
-                'birth_date' => '2008-03-15',
-                'address' => 'Rogojampi, Banyuwangi',
-                'phone_number' => '081234567803',
-                'parent_name' => 'Bapak Ahmad',
-                'status' => 'active',
+                "student_number" => "001",
+                "national_student_number" => "0001",
+                "name" => "Raditya SH",
+                "gender" => "male",
+                "birth_place" => "Rogojampi",
+                "birth_date" => "2009-06-19",
+                "address" => "Jl. Prejengan 1, Rogojampi",
+                "phone_number" => "081234567805",
+                "parent_name" => "Wahyu Kurniawan",
+                "status" => StatusEnum::Active
             ],
             [
-                'student_number' => 'SISWA002',
-                'national_student_number' => '0098765433',
-                'name' => 'Dewi Lestari',
-                'gender' => 'female',
-                'birth_place' => 'Banyuwangi',
-                'birth_date' => '2008-07-20',
-                'address' => 'Rogojampi, Banyuwangi',
-                'phone_number' => '081234567804',
-                'parent_name' => 'Ibu Siti',
-                'status' => 'active',
+                "student_number" => "002",
+                "national_student_number" => "0002",
+                "name" => "Aji Putra P",
+                "gender" => "male",
+                "birth_place" => "Rogojampi",
+                "birth_date" => "2009-06-19",
+                "address" => "Jl. Prejengan 1, Rogojampi",
+                "phone_number" => "081234567805",
+                "parent_name" => "Wahyu Kurniawan",
+                "status" => StatusEnum::Active
+            ],
+            [
+                "student_number" => "003",
+                "national_student_number" => "0003",
+                "name" => "Khevin",
+                "gender" => "male",
+                "birth_place" => "Rogojampi",
+                "birth_date" => "2009-06-19",
+                "address" => "Jl. Prejengan 1, Rogojampi",
+                "phone_number" => "081234567805",
+                "parent_name" => "Wahyu Kurniawan",
+                "status" => StatusEnum::Active
             ],
         ];
 

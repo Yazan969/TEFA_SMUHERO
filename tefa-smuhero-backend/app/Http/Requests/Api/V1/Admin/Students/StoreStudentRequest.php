@@ -12,19 +12,29 @@ class StoreStudentRequest extends FormRequest
         return true;
     }
 
+    //perlu peninjauan karna enum
     public function rules(): array
     {
         return [
-            'student_number' => ['required', 'string', 'max:255', Rule::unique('students', 'student_number')],
-            'national_student_number' => ['required', 'string', 'max:255', Rule::unique('students', 'national_student_number')],
+            'student_number' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('students', 'student_number')
+            ],
+            'national_student_number' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('students', 'national_student_number')
+            ],
             'name' => ['required', 'string', 'max:150'],
             'gender' => ['required', 'string', 'max:20'],
             'birth_place' => ['required', 'string', 'max:100'],
             'birth_date' => ['required', 'date', 'before_or_equal:today'],
             'address' => ['required', 'string'],
             'phone_number' => ['required', 'string', 'max:30'],
-            'parent_name' => ['required', 'string', 'max:150'],
-            'status' => ['sometimes', 'string', 'max:30', Rule::in(['active', 'inactive'])]
+            'parent_name' => ['required', 'string', 'max:150']
         ];
     }
 

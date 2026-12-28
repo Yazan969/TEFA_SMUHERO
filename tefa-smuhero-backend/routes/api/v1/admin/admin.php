@@ -25,6 +25,12 @@ Route::prefix('v1/admin')
         // memanggil route pengelolaan tahun ajaran
         require __DIR__ . '/semesters.php';
 
+        // memanggil route pengelolaan rombel
+        require __DIR__ . '/study-groups.php';
+
+        // memanggil route pengelolaan wali kelas
+        require __DIR__ . '/homeroom-teachers.php';
+
         // memanggil route pengelolaan posisi
         require __DIR__ . '/positions.php';
 
