@@ -14,10 +14,10 @@ return new class extends Migration
             $table->foreignId('teacher_id')->constrained('teachers')->restrictOnDelete();
             $table->foreignId('violation_id')->constrained('violations')->restrictOnDelete();
             $table->string('letter_number', 100);
-            $table->string('warning_level', 50);
+            $table->string('level', 50);
             $table->date('issue_date');
             $table->text('description');
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });
     }

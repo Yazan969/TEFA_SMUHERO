@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\Academic\AcademicYear;
 use App\Models\Academic\Semester;
 use Illuminate\Database\Seeder;
@@ -10,45 +11,37 @@ class SemesterSeeder extends Seeder
 {
     public function run(): void
     {
-        // Mengambil tahun ajaran yang sudah dibuat.
-        $academicYear = AcademicYear::whereDate(
-            'start_date',
-            '2026-07-01'
-        )->whereDate(
-            'end_date',
-            '2027-06-30'
-        )->first();
-
-        // Berhenti jika tahun ajaran belum tersedia.
-        if (!$academicYear) {
-            return;
-        }
-
-        // Data semester tahun ajaran 2026/2027.
-        $semesters = [
+        Semester::insert([
             [
-                'academic_year_id' => $academicYear->id,
+                'academic_year_id' => 1,
                 'name' => 'Ganjil',
-                'status' => 'active',
+                'status' => StatusEnum::Inactive->value,
             ],
             [
-                'academic_year_id' => $academicYear->id,
+                'academic_year_id' => 1,
                 'name' => 'Genap',
-                'status' => 'inactive',
+                'status' => StatusEnum::Inactive->value,
             ],
-        ];
-
-        foreach ($semesters as $semester) {
-            // Membuat semester jika belum tersedia.
-            Semester::firstOrCreate(
-                [
-                    'academic_year_id' => $semester['academic_year_id'],
-                    'name' => $semester['name'],
-                ],
-                [
-                    'status' => $semester['status'],
-                ]
-            );
-        }
+            [
+                'academic_year_id' => 2,
+                'name' => 'Ganjil',
+                'status' => StatusEnum::Inactive->value,
+            ],
+            [
+                'academic_year_id' => 2,
+                'name' => 'Genap',
+                'status' => StatusEnum::Inactive->value,
+            ],
+            [
+                'academic_year_id' => 3,
+                'name' => 'Ganjil',
+                'status' => StatusEnum::Inactive->value,
+            ],
+            [
+                'academic_year_id' => 3,
+                'name' => 'Genap',
+                'status' => StatusEnum::Inactive->value,
+            ],
+        ]);
     }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('academic_year_id')->constrained('academic_years')->restrictOnDelete();
             $table->string('name', 50);
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
 
         $table->unique(['academic_year_id', 'name']);

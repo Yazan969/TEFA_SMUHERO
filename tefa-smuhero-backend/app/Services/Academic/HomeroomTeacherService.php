@@ -2,7 +2,7 @@
 namespace App\Services\Academic;
 
 use App\Enums\Academic\StatusEnum;
-use App\Interfaces\Repositories\HomeroomTeacherRepositoryInterface;
+use App\Interfaces\Repositories\Academic\HomeroomTeacherRepositoryInterface;
 use App\Models\Academic\HomeroomTeacher;
 use Illuminate\Database\Eloquent\Collection;
 

@@ -34,5 +34,14 @@ class DatabaseSeeder extends Seeder
 
         // Membuat semester berdasarkan tahun ajaran.
         $this->call(SemesterSeeder::class);
+
+        // Mmebuat jurusan
+        $this->call(MajorSeeder::class);
+        
+        // Mmebuat kelas
+        $this->call(ClassSeeder::class);
+        
+        // Mmebuat kelas
+        $this->call(StudyGroupSeeder::class);
     }
 }

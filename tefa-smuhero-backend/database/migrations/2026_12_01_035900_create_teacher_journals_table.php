@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('activity_title', 30);
             $table->text('activity_detail');
             $table->string('notes')->nullable();
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });
     }

@@ -22,7 +22,7 @@ class StudentSeeder extends Seeder
                 "address" => "Jl. Prejengan 1, Rogojampi",
                 "phone_number" => "081234567805",
                 "parent_name" => "Wahyu Kurniawan",
-                "status" => StatusEnum::Active
+                "status" => StatusEnum::Active->value
             ],
             [
                 "student_number" => "002",
@@ -34,7 +34,7 @@ class StudentSeeder extends Seeder
                 "address" => "Jl. Prejengan 1, Rogojampi",
                 "phone_number" => "081234567805",
                 "parent_name" => "Wahyu Kurniawan",
-                "status" => StatusEnum::Active
+                "status" => StatusEnum::Active->value
             ],
             [
                 "student_number" => "003",
@@ -46,7 +46,7 @@ class StudentSeeder extends Seeder
                 "address" => "Jl. Prejengan 1, Rogojampi",
                 "phone_number" => "081234567805",
                 "parent_name" => "Wahyu Kurniawan",
-                "status" => StatusEnum::Active
+                "status" => StatusEnum::Active->value
             ],
         ];
 

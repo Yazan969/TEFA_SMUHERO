@@ -15,7 +15,7 @@ class CounselingNote extends Model
         'teacher_id',
         'date',
         'notes',
-        'follow_up',
+        'follow_up_action',
         'status',
     ];
 

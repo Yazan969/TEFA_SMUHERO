@@ -11,11 +11,9 @@ return new class extends Migration
       Schema::create('school_classes', function (Blueprint $table) {
         $table->id();
         $table->string('grade_level', 30);
-        $table->foreignId('major_id')
-        ->constrained('majors')
-        ->restrictOnDelete();
+        $table->foreignId('major_id')->constrained('majors')->restrictOnDelete();
         $table->string('class_number')->nullable();
-        $table->string('status');
+        $table->enum('status', ['active', 'inactive']);
         $table->timestamps();
       });
     }
