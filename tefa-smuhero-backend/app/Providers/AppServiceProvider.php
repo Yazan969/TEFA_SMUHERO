@@ -11,6 +11,7 @@ use App\Interfaces\Repositories\Academic\StudentRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherPositionRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
+use App\Interfaces\Repositories\Academic\ScheduleRepositoryInterface;
 
 use App\Repositories\Academic\AcademicYearRepository;
 use App\Repositories\Academic\ClassRepository;
@@ -21,6 +22,7 @@ use App\Repositories\Academic\StudentRepository;
 use App\Repositories\Academic\SubjectRepository;
 use App\Repositories\Academic\TeacherPositionRepository;
 use App\Repositories\Academic\TeacherRepository;
+use App\Repositories\Academic\ScheduleRepository;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -81,6 +83,13 @@ class AppServiceProvider extends ServiceProvider
     $this->app->bind(
         MajorRepositoryInterface::class,
         MajorRepository::class
+    );
+
+
+    // binding repository schedule
+    $this->app->bind(
+        ScheduleRepositoryInterface::class,
+        ScheduleRepository::class
     );
 }
 
