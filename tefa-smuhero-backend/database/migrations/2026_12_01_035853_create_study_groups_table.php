@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('school_class_id')->constrained('school_classes')->restrictOnDelete();
             $table->foreignId('semester_id')->constrained('semesters')->restrictOnDelete();
             $table->integer('capacity');
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
 
             $table->unique('school_class_id', 'semester_id');

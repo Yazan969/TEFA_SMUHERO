@@ -9,7 +9,7 @@ class Violation extends Model
 {
     protected $fillable = [
         'name',
-        'violation_points',
+        'points',
         'category',
     ];
 
