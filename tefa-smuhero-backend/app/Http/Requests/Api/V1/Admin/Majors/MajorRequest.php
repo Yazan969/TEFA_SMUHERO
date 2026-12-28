@@ -20,11 +20,11 @@ class MajorRequest extends FormRequest
         $majorId = $this->route('id');
 
         return [
-            'name' => [
+            'major_name' => [
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('majors', 'name')->ignore($majorId),
+                Rule::unique('majors', 'major_name')->ignore($majorId),
             ],
 
             'status' => [
