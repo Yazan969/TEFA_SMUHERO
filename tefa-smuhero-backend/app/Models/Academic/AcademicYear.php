@@ -4,6 +4,7 @@ namespace App\Models\Academic;
 
 use App\Enums\Academic\AcademicYearStatus;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 // Model yang mempresentasikan tabel academic_years.
 class AcademicYear extends Model
@@ -22,4 +23,10 @@ class AcademicYear extends Model
     protected $casts = [
         'status' => AcademicYearStatus::class,
     ];
+
+    // mengambil seluruh data semester
+    public function semesters(): HasMany
+    {
+        return $this->hasMany(Semester::class, 'academic_year_id');
+    }
 }
