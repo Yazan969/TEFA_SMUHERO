@@ -80,10 +80,16 @@ class AcademicYearController extends Controller
     {
         $deleted = $this->academicYearService->deleteAcademicYear($id);
 
-        if (!$deleted) {
+        if ($deleted === null) {
             return response()->json([
                 'message' => 'Tahun ajaran tidak ditemukan.'
             ], 404);
+        }
+
+        if ($deleted === false) {
+            return response()->json([
+                'message' => 'Tahun ajaran tidak dapat dihapus karena masih memiliki data semester.'
+            ], 409);
         }
 
         return response()->json([
