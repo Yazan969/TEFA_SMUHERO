@@ -2,6 +2,7 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -24,6 +25,7 @@ class TeacherPosition extends Model
         return[
             'assigned_at' => 'date',
             'ended_at' => 'date',
+            'status' => StatusEnum::class
         ];
     }
 

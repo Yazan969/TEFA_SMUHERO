@@ -2,6 +2,7 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -15,6 +16,13 @@ class Major extends Model
         'major_name',
         'status',
     ];
+
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
 
     // relasi: satu jurusan dapat memiliki banyak kelas.
     public function schoolClasses(): HasMany
