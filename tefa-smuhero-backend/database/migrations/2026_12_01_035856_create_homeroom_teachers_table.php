@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('study_group_id')->constrained('study_groups')->restrictOnDelete();
             $table->date('assigned_date');
             $table->date('ended_date')->nullable();
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });
     }

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Interfaces\Repositories\Academic\AcademicYearRepositoryInterface;
 use App\Interfaces\Repositories\Academic\ClassRepositoryInterface;
+use App\Interfaces\Repositories\Academic\HomeroomTeacherRepositoryInterface;
 use App\Interfaces\Repositories\Academic\MajorRepositoryInterface;
 use App\Interfaces\Repositories\Academic\PositionRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SemesterRepositoryInterface;
@@ -12,7 +13,6 @@ use App\Interfaces\Repositories\Academic\StudyGroupRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherPositionRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
-use App\Interfaces\Repositories\HomeroomTeacherRepositoryInterface;
 use App\Repositories\Academic\AcademicYearRepository;
 use App\Repositories\Academic\ClassRepository;
 use App\Repositories\Academic\HomeroomTeacherRepository;

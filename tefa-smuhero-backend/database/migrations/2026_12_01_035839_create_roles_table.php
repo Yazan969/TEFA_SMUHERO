@@ -13,6 +13,8 @@ return new class extends Migration
             $table->string('name', 100);
             $table->string('guard_name', 100);
             $table->timestamps();
+
+            $table->unique(['name', 'guard_name']);
         });
     }
 

@@ -11,7 +11,7 @@ class HomeroomTeacher extends Model
     protected $fillable = [
         'teacher_id',
         'study_group_id',
-        'start_date',
+        'assigned_date',
         'ended_date',
         'status'
     ];

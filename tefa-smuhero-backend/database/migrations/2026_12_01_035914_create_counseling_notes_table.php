@@ -16,7 +16,7 @@ return new class extends Migration
             $table->date('date');
             $table->text('notes');
             $table->text('follow_up_action');
-            $table->string('status');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });
     }

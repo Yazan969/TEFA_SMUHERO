@@ -14,19 +14,13 @@ class UpdateHomeroomTeacherRequest extends FormRequest
     {
         return true;
     }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
             'teacher_id' => ['sometimes', 'required','integer'],
             'study_group_id' => ['sometimes', 'required','integer'],
-            'start_date' => ['sometimes', 'required', 'date'],
-            'ended_date' => ['sometimes', 'required', 'date']
+            'assigned_date' => ['sometimes', 'required', 'date'],
+            'ended_date' => ['sometimes', 'required', 'date', 'nullable']
         ];
     }
 }
