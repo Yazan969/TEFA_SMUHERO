@@ -2,7 +2,9 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class StudyGroup extends Model
 {
@@ -14,6 +16,13 @@ class StudyGroup extends Model
         'capacity',
         'status'	
     ];
+
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
 
     //Butuh eloquent relasi
 }

@@ -2,7 +2,9 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class HomeroomTeacher extends Model
 {
@@ -15,4 +17,11 @@ class HomeroomTeacher extends Model
         'ended_date',
         'status'
     ];
+
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
 }

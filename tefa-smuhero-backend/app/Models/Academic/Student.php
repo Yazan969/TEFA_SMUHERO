@@ -2,6 +2,8 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\GenderEnum;
+use App\Enums\Academic\StatusEnum;
 use App\Models\Counseling\CounselingNote;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -27,6 +29,8 @@ class Student extends Model
     {
         return [
             'birth_date' => 'date',
+            'gender' => GenderEnum::class,
+            'status' => StatusEnum::class
         ];
     }
 

@@ -20,9 +20,12 @@ class AcademicYear extends Model
     ];
 
     // Mengubah atribut status menjadi Enum AcademicYearStatus secara otomatis.
-    protected $casts = [
-        'status' => AcademicYearStatus::class,
-    ];
+    protected function casts()
+    {
+        return[
+            'status' => AcademicYearStatus::class
+        ];
+    }
 
     // mengambil seluruh data semester
     public function semesters(): HasMany
