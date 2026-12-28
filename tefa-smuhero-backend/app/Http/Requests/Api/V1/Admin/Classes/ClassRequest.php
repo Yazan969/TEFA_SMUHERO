@@ -27,6 +27,18 @@ class ClassRequest extends FormRequest
                 Rule::exists('majors', 'id')
                 ->where('status', 'active'),
             ],
+
+            'class_number' => [
+                'required',
+                'integer',
+                'min:1',
+            ],
+
+            'status' => [
+                'required',
+                'string',
+                Rule::in(['active', 'inactive']),
+            ],
         ];
     }
 }
