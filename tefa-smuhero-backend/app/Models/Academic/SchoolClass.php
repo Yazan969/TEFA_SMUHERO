@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 // model yang mempresentasikan tabel school_classes.
 class SchoolClass extends Model
 {
+
+    protected $table = 'school_classes';
+
     // kolom yang diisi melalui mass assingment
     protected $fillable = [
         'grade_level',
@@ -21,5 +24,4 @@ class SchoolClass extends Model
     {
         return $this->belongsTo(Major::class, 'major_id');
     }
-
 }
