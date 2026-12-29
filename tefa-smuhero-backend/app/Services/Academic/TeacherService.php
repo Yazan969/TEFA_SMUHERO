@@ -39,17 +39,43 @@ class TeacherService
         return $this->teacherRepository->getAll();
     }
 
-    // Mencari data guru berdasarkan ID.
+    // mencari data guru berdasarkan id
+    public function findTeacher(int|string $id): ?Teacher
+    {
+        return $this->teacherRepository->find($id);
+    }
+
+    // Memperbarui data guru berdasarkan ID.
     public function updateTeacher(int|string $id, array $data): Teacher
     {
         return $this->teacherRepository->update($id, $data);
     }
 
-    // Menonaktifkan guru tanpa menghapus data permanen.
+    // Menonaktifkan akun dan profil guru tanpa menghapus data permanen.
     public function deactivateTeacher(int|string $id): Teacher
     {
-        return $this->teacherRepository->update($id, [
-            'status' => 'inactive'
-        ]);
+        return $this->updateTeacherStatus($id, 'inactive');
+    }
+
+    // mengubah status guru
+    public function updateTeacherStatus(int|string $id, string $status): Teacher
+    {
+        return DB::transaction(function () use ($id, $status){
+            $teacher = $this->teacherRepository->find($id);
+
+            if (!$teacher) {
+                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
+                    'Guru tidak ditemukan.'
+                );
+            }
+
+            $teacher->user()->update([
+                'status' => $status,
+            ]);
+
+            return $this->teacherRepository->update($id, [
+                'status' => $status,
+            ]);
+        });
     }
 }

@@ -7,6 +7,8 @@ use App\Http\Requests\Api\V1\Admin\Teachers\StoreTeacherRequest;
 use App\Http\Requests\Api\V1\Admin\Teachers\UpdateTeacherRequest;
 use App\Services\Academic\TeacherService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TeacherController extends Controller
 {
@@ -78,6 +80,35 @@ class TeacherController extends Controller
 
         return response()->json([
             'message' => 'Berhasil Memperbarui Data Guru',
+            'data' => $updatedTeacher,
+        ], 200);
+    }
+
+    // mengubah status dan akun guru
+    public function updateStatus(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                Rule::in(['pending', 'active', 'rejected', 'inactive']),
+            ],
+        ]);
+
+        $teacher = $this->teacherService->findTeacher($id);
+
+        if (!$teacher) {
+            return response()->json([
+                'message' => 'Guru tidak ditemukan.',
+            ], 404);
+        }
+
+        $updatedTeacher = $this->teacherService->updateTeacherStatus(
+            $id,
+            $validated['status']
+        );
+
+        return response()->json([
+            'message' => 'Berhasil memperbarui status guru!',
             'data' => $updatedTeacher,
         ], 200);
     }
