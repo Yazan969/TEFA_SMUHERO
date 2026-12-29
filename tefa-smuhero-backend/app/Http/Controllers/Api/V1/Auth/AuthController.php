@@ -149,7 +149,7 @@ class AuthController extends Controller
 
                 case UserStatus::Rejected->value:
                     return response()->json([
-                        'message' => 'Pendaftaran akun anda ditolak.',
+                        'message' => 'Pendaftaran akun Anda ditolak.',
                     ], 403);
 
                 case UserStatus::Inactive->value:
