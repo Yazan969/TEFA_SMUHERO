@@ -20,6 +20,9 @@ class TeacherService
     {
         return DB::transaction(function () use ($userData, $teacherData){
 
+            // menentukan status user
+            $userData['status'] = 'active';
+
             // Membuat akun pengguna.
             $user = User::create($userData);
 
@@ -28,6 +31,12 @@ class TeacherService
 
             // Menghubungkan profil guru dengan akun pengguna.
             $teacherData['user_id'] = $user->id;
+            
+            // menyamakan nama teacher dengan user
+            $teacherData['name'] = $user->name;
+
+            // menentukan status profil guru
+            $teacherData['status'] = 'active';
 
             // Membuat profil guru melalui repository.
             return $this->teacherRepository->create($teacherData);
