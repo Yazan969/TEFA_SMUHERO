@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
+//seeder ini bisa menggunakan Enum, tapi belum diterapkan
 class TeacherSeeder extends Seeder
 {
     public function run(): void
