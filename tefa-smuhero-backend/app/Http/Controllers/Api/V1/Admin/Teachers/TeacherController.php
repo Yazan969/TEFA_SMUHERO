@@ -90,7 +90,7 @@ class TeacherController extends Controller
         $validated = $request->validate([
             'status' => [
                 'required',
-                Rule::in(['pending', 'active', 'rejected', 'inactive']),
+                Rule::in(['inactive']),
             ],
         ]);
 
@@ -129,6 +129,39 @@ class TeacherController extends Controller
 
         return response()->json([
             'message' => 'Berhasil Menonaktifkan Guru',
+        ], 200);
+    }
+
+    // mengambil data registrasi guru yg menunggu persetujuan
+    public function pendingRegistrations(): JsonResponse
+    {
+        $teachers = $this->teacherService->getPendingRegistrations();
+
+        return response()->json([
+            'message' => 'Berhasil mengambil daftar registrasi guru!',
+            'data' => $teachers,
+        ], 200);
+    }
+
+    // menyetujui registrasi guru 
+    public function approveRegistration(int $id): JsonResponse
+    {
+        $teacher = $this->teacherService->approveRegistration($id);
+
+        return response()->json([
+            'message' => 'Registrasi guru berhasil disetujui!',
+            'data' => $teacher
+        ], 200);
+    }
+
+    // menolak registrasi guru
+    public function rejectRegistration(int $id): JsonResponse
+    {
+        $teacher = $this->teacherService->rejectRegistration($id);
+
+        return response()->json([
+            'message' => 'Registrasi guru ditolak.',
+            'data' => $teacher,
         ], 200);
     }
 }

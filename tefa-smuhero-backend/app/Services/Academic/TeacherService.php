@@ -7,6 +7,7 @@ use App\Models\Academic\Teacher;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TeacherService
 {
@@ -57,6 +58,12 @@ class TeacherService
         return $this->updateTeacherStatus($id, 'inactive');
     }
 
+    // mengambil data registrasi guru untuk di accept
+    public function getPendingRegistrations(): Collection
+    {
+        return $this->teacherRepository->getPendingRegistrations();
+    }
+
     // mengubah status guru
     public function updateTeacherStatus(int|string $id, string $status): Teacher
     {
@@ -75,6 +82,68 @@ class TeacherService
 
             return $this->teacherRepository->update($id, [
                 'status' => $status,
+            ]);
+        });
+    }
+
+    // menyutujui registrasi guru
+    public function approveRegistration(int|string $id): Teacher
+    {
+        return DB::transaction(function () use ($id) {
+            $teacher = $this->teacherRepository->find($id);
+
+            if (!$teacher) {
+                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
+                    'Guru tidak ditemukan.'
+                );
+            }
+
+            if (
+                $teacher->status !== 'pending' ||
+                $teacher->user->status !== 'pending'
+            ) {
+                throw ValidationException::withMessages([
+                    'status' => 'Registrasi guru tidak dalam status pending.',
+                ]);
+            }
+
+            $teacher->user()->update([
+                'status' => 'active',
+            ]);
+
+            return $this->teacherRepository->update($id, [
+                'status' => 'active',
+            ]);
+        });
+    }
+
+    // meolak registrasi guru
+    public function rejectRegistration(int|string $id): Teacher
+    {
+        return DB::transaction(function () use ($id) {
+            $teacher = $this->teacherRepository->find($id);
+
+            if (!$teacher) {
+                throw new \Illuminate\Database\Eloquent\ModelNotFoundException(
+                    'Guru tidak ditemukan.'
+                );
+            }
+
+            if (
+                $teacher->status !== 'pending' ||
+                $teacher->user->status !== 'pending'
+            ) {
+                throw ValidationException::withMessages([
+                    'status' => 'Registrasi guru tidak dalam status pending.',
+                ]);
+            }
+
+            $teacher->user()->update([
+                'status' => 'rejected',
+            ]);
+
+            return $this->teacherRepository->update($id, [
+                'status' => 'rejected',
             ]);
         });
     }
