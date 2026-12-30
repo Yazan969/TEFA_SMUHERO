@@ -16,7 +16,7 @@ class Teacher extends Model
     protected $table = 'teachers';
 
     // Menentukan kolom yang boleh diisi melalui mass assignment.
-    protected $fillable = [     
+    protected $fillable = [
         'user_id',
         'employee_number',
         'name',
@@ -48,6 +48,12 @@ class Teacher extends Model
         return $this->hasMany(TeacherPosition::class);
     }
 
+    // Mengambil seluruh riwayat pengampu mata pelajaran guru.
+    public function subjectTeachers(): HasMany
+    {
+        return $this->hasMany(SubjectTeacher::class);
+    }
+
     //Mengambil seluruh jabatan yang dimiliki atau pernah dimiliki guru.
     public function positions(): BelongsToMany
     {
@@ -65,7 +71,6 @@ class Teacher extends Model
     // Mengambil jabatan guru yang masih berstatus aktif.
     public function activePositions(): BelongsToMany
     {
-        return $this->positions()->wherePivot('status','active');
+        return $this->positions()->wherePivot('status', 'active');
     }
-
 }

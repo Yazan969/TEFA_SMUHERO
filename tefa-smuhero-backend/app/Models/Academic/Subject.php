@@ -5,7 +5,7 @@ namespace App\Models\Academic;
 use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Override;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Subject extends Model
 {
@@ -30,5 +30,11 @@ class Subject extends Model
     public function activeSubject(Builder $query): Builder
     {
         return $query->where('status', 'active');
+    }
+
+    // Mengambil seluruh riwayat pengampu mata pelajaran.
+    public function subjectTeachers(): HasMany
+    {
+        return $this->hasMany(SubjectTeacher::class);
     }
 }
