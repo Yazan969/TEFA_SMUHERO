@@ -18,7 +18,7 @@ class HomeroomTeacherSeeder extends Seeder
             'capasity' => 30,
             'assigned_date' => '2022-07-01',
             'ended_date' => '2022-07-01',
-            'status' => StatusEnum::Active->value
+            'status' => StatusEnum::Active
         ]);
         HomeroomTeacher::create([
             'teacher_id' => 2,
@@ -26,7 +26,7 @@ class HomeroomTeacherSeeder extends Seeder
             'capasity' => 30,
             'assigned_date' => '2022-07-01',
             'ended_date' => '2022-07-01',
-            'status' => StatusEnum::Active->value
+            'status' => StatusEnum::Active
         ]);
         HomeroomTeacher::create([
             'teacher_id' => 3,
@@ -34,7 +34,7 @@ class HomeroomTeacherSeeder extends Seeder
             'capasity' => 30,
             'assigned_date' => '2022-07-01',
             'ended_date' => '2022-07-01',
-            'status' => StatusEnum::Active->value
+            'status' => StatusEnum::Active
         ]);
         HomeroomTeacher::create([
             'teacher_id' => 4,
@@ -42,7 +42,7 @@ class HomeroomTeacherSeeder extends Seeder
             'capasity' => 30,
             'assigned_date' => '2022-07-01',
             'ended_date' => '2022-07-01',
-            'status' => StatusEnum::Active->value
+            'status' => StatusEnum::Active
         ]);
         HomeroomTeacher::create([
             'teacher_id' => 5,
@@ -50,7 +50,7 @@ class HomeroomTeacherSeeder extends Seeder
             'capasity' => 30,
             'assigned_date' => '2022-07-01',
             'ended_date' => '2022-07-01',
-            'status' => StatusEnum::Active->value
+            'status' => StatusEnum::Active
         ]);
     }
 }
