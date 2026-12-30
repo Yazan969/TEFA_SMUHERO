@@ -13,3 +13,6 @@ require __DIR__ . '/api/v1/auth/auth.php';
 
 // Memanggil seluruh route admin APi v1.
 require __DIR__ . '/api/v1/admin/admin.php';
+
+// Memanggil seluruh route teacher APi v1.
+require __DIR__ . '/api/v1/teacher/teacher.php';
