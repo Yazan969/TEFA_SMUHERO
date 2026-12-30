@@ -39,6 +39,11 @@ class TeacherService
         return $this->teacherRepository->getAll();
     }
 
+    public function findTeacher(int|string $id): ?Teacher
+    {
+        return $this->teacherRepository->find($id);
+    }
+
     // Mencari data guru berdasarkan ID.
     public function updateTeacher(int|string $id, array $data): Teacher
     {
