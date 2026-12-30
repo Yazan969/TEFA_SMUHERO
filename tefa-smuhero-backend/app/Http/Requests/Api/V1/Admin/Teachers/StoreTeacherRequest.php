@@ -18,21 +18,19 @@ class StoreTeacherRequest extends FormRequest
     {
         return [
             // Validasi akun pengguna.
-            'user' => ['required', 'array'],
+            'user' => ['required', 'array:name,email,password'],
             'user.name' => ['required', 'string', 'max:100'],
             'user.email' => ['required', 'email', 'max:150', 'unique:users,email'],
             'user.password' => ['required', 'string', 'min:8'],
-            'user.status' => ['required', 'boolean'],
 
             // Validasi profil guru.
-            'teacher' => ['required', 'array'],
+            'teacher' => ['required', 'array:employee_number,gender,birth_place,birth_date,phone_number'],
             'teacher.employee_number' => ['required', 'string', 'max:50', 'unique:teachers,employee_number'],
-            'teacher.name' => ['required', 'string', 'max:150'],
-            'teacher.gender' => ['required','string', 'max:20'],
-            'teacher.birth_place' => ['nullable', 'string', 'max:100'],
-            'teacher.birth_date' => ['nullable', 'date'],
+            'teacher.gender' => ['required', 'string', 'max:20'],
+            'teacher.birth_place' => ['required', 'string', 'max:100'],
+            'teacher.birth_date' => ['required', 'date'],
             'teacher.phone_number' => ['required', 'string', 'max:30'],
-            'teacher.status' => ['required', 'string', 'max:30'],
         ];
     }
+
 }

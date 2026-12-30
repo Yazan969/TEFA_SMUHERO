@@ -13,23 +13,23 @@ class MajorSeeder extends Seeder
     {
         Major::insert([
             [
-                'name' => 'Rekayasa Perangkat Lunak',
+                'major_name' => 'Rekayasa Perangkat Lunak',
                 'status' => StatusEnum::Active
             ],
             [
-                'name' => 'Teknik Komputer dan Jaringan',
+                'major_name' => 'Teknik Komputer dan Jaringan',
                 'status' => StatusEnum::Active
             ],
             [
-                'name' => 'Teknik Pengelasan dan Fabrikasi Logam',
+                'major_name' => 'Teknik Pengelasan dan Fabrikasi Logam',
                 'status' => StatusEnum::Active
             ],
             [
-                'name' => 'Teknik Kendaraan Ringan ',
+                'major_name' => 'Teknik Kendaraan Ringan ',
                 'status' => StatusEnum::Active
             ],
             [
-                'name' => 'Teknik dan Bisnis Sepeda Motor',
+                'major_name' => 'Teknik dan Bisnis Sepeda Motor',
                 'status' => StatusEnum::Active
             ],
         ]);

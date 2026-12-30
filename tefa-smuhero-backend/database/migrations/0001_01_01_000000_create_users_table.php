@@ -13,7 +13,12 @@ return new class extends Migration
             $table->string('name', 100)->nullable();
             $table->string('email', 150)->unique();
             $table->string('password', 255);
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->enum('status', [
+                'pending',
+                'active',
+                'rejected',
+                'inactive',
+            ])->default('pending');
             $table->timestamp('profile_completed_at')->nullable();
             $table->timestamps();
         });

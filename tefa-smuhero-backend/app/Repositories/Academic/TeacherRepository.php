@@ -5,6 +5,7 @@ namespace App\Repositories\Academic;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Models\Academic\Teacher;
 use App\Repositories\BaseRepository;
+use Illuminate\Database\Eloquent\Collection;
 use Override;
 
 class TeacherRepository extends BaseRepository implements TeacherRepositoryInterface
@@ -23,5 +24,14 @@ class TeacherRepository extends BaseRepository implements TeacherRepositoryInter
             ->newQuery()
             ->where('employee_number', $employeeNumber)
             ->first();
+    }
+
+    public function getPendingRegistrations(): Collection
+    {
+        return $this->model
+            ->newQuery()
+            ->with('user')
+            ->where('status', 'pending')
+            ->get();
     }
 }
