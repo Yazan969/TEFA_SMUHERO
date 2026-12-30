@@ -23,7 +23,7 @@ class StudyGroup extends Model
     {
         return $this->hasMany(SubjectTeacher::class);
     }
-  
+
     protected function casts()
     {
         return [
