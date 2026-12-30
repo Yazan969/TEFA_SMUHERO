@@ -3,6 +3,7 @@
 namespace App\Models\Academic;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Schedule extends Model
 {
@@ -17,4 +18,9 @@ class Schedule extends Model
         'room',
         'status',
     ];
+
+    public function subjectTeacher(): BelongsTo
+    {
+        return $this->belongsTo(SubjectTeacher::class);
+    }
 }

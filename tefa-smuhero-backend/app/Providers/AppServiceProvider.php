@@ -16,6 +16,8 @@ use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Interfaces\Repositories\Academic\ScheduleRepositoryInterface;
 use App\Interfaces\Repositories\Counseling\CounselingNoteRepositoryInterface;
 use App\Interfaces\Repositories\Counseling\ViolationRepositoryInterface;
+use App\Interfaces\Repositories\Academic\TeacherJournalRepositoryInterface;
+use App\Interfaces\Repositories\Academic\SubjectTeacherRepositoryInterface;
 
 use App\Repositories\Academic\AcademicYearRepository;
 use App\Repositories\Academic\ClassRepository;
@@ -31,6 +33,8 @@ use App\Repositories\Academic\TeacherRepository;
 use App\Repositories\Academic\ScheduleRepository;
 use App\Repositories\Counseling\CounselingNoteRepository;
 use App\Repositories\Counseling\ViolationRepository;
+use App\Repositories\Academic\TeacherJournalRepository;
+use App\Repositories\Academic\SubjectTeacherRepository;
 
 use Illuminate\Support\ServiceProvider;
 
@@ -93,13 +97,12 @@ class AppServiceProvider extends ServiceProvider
         MajorRepository::class
     );
 
-
     // binding repository schedule
     $this->app->bind(
         ScheduleRepositoryInterface::class,
         ScheduleRepository::class
     );
-     
+    
     $this->app->bind(
         StudyGroupRepositoryInterface::class,
         StudyGroupRepository::class
@@ -120,6 +123,17 @@ class AppServiceProvider extends ServiceProvider
         ViolationRepository::class
     );
     
+
+    $this->app->bind(
+        TeacherJournalRepositoryInterface::class,
+        TeacherJournalRepository::class
+    );
+     
+     // Binding repository subject teacher.
+     $this->app->bind(
+        SubjectTeacherRepositoryInterface::class,
+        SubjectTeacherRepository::class
+    );
 }
 
     public function boot(): void
