@@ -4,6 +4,7 @@ namespace App\Models\Academic;
 
 use App\Enums\Academic\StatusEnum;
 use App\Models\User;
+use App\Enums\Auth\UserStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;

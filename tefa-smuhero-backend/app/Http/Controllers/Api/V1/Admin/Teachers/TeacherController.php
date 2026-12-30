@@ -7,6 +7,8 @@ use App\Http\Requests\Api\V1\Admin\Teachers\StoreTeacherRequest;
 use App\Http\Requests\Api\V1\Admin\Teachers\UpdateTeacherRequest;
 use App\Services\Academic\TeacherService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TeacherController extends Controller
 {
@@ -82,6 +84,35 @@ class TeacherController extends Controller
         ], 200);
     }
 
+    // mengubah status dan akun guru
+    public function updateStatus(Request $request, int $id): JsonResponse
+    {
+        $validated = $request->validate([
+            'status' => [
+                'required',
+                Rule::in(['inactive']),
+            ],
+        ]);
+
+        $teacher = $this->teacherService->findTeacher($id);
+
+        if (!$teacher) {
+            return response()->json([
+                'message' => 'Guru tidak ditemukan.',
+            ], 404);
+        }
+
+        $updatedTeacher = $this->teacherService->updateTeacherStatus(
+            $id,
+            $validated['status']
+        );
+
+        return response()->json([
+            'message' => 'Berhasil memperbarui status guru!',
+            'data' => $updatedTeacher,
+        ], 200);
+    }
+
     // Menonaktifkan guru tanpa menghapus data permanen.
     public function destroy(int $id): JsonResponse
     {
@@ -98,6 +129,39 @@ class TeacherController extends Controller
 
         return response()->json([
             'message' => 'Berhasil Menonaktifkan Guru',
+        ], 200);
+    }
+
+    // mengambil data registrasi guru yg menunggu persetujuan
+    public function pendingRegistrations(): JsonResponse
+    {
+        $teachers = $this->teacherService->getPendingRegistrations();
+
+        return response()->json([
+            'message' => 'Berhasil mengambil daftar registrasi guru!',
+            'data' => $teachers,
+        ], 200);
+    }
+
+    // menyetujui registrasi guru 
+    public function approveRegistration(int $id): JsonResponse
+    {
+        $teacher = $this->teacherService->approveRegistration($id);
+
+        return response()->json([
+            'message' => 'Registrasi guru berhasil disetujui!',
+            'data' => $teacher
+        ], 200);
+    }
+
+    // menolak registrasi guru
+    public function rejectRegistration(int $id): JsonResponse
+    {
+        $teacher = $this->teacherService->rejectRegistration($id);
+
+        return response()->json([
+            'message' => 'Registrasi guru ditolak.',
+            'data' => $teacher,
         ], 200);
     }
 }
