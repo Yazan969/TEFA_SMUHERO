@@ -95,7 +95,7 @@ class AppServiceProvider extends ServiceProvider
         ScheduleRepositoryInterface::class,
         ScheduleRepository::class
     );
-     
+    
     $this->app->bind(
         StudyGroupRepositoryInterface::class,
         StudyGroupRepository::class
@@ -105,7 +105,7 @@ class AppServiceProvider extends ServiceProvider
         HomeroomTeacherRepositoryInterface::class,
         HomeroomTeacherRepository::class
     );
-    
+
 }
 
     public function boot(): void
