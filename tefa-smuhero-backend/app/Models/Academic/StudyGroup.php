@@ -2,6 +2,7 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -22,4 +23,13 @@ class StudyGroup extends Model
     {
         return $this->hasMany(SubjectTeacher::class);
     }
+  
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
+
+    //Butuh eloquent relasi
 }

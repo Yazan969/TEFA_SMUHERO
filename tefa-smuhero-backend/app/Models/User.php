@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\Academic\Teacher;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -36,6 +37,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'profile_completed_at' => 'datetime',
             'password' => 'hashed',
+            'status' => StatusEnum::class
         ];
     }
 

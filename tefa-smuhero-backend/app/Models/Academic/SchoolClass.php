@@ -2,6 +2,7 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -18,6 +19,13 @@ class SchoolClass extends Model
         'class_number',
         'status',
     ];
+
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
 
     // relasi:satu kelas dimiliki oleh satu jurusan
     public function major(): BelongsTo

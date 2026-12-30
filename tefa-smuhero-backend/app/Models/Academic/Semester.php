@@ -17,12 +17,13 @@ class Semester extends Model
         'status'
     ];
 
-    public function casts()
+    protected function casts()
     {
-        return[
+        return [
             'status' => StatusEnum::class
         ];
     }
+
      // Mengambil tahun ajaran yang dimiliki semester.
     public function academicYear(): BelongsTo
     {
