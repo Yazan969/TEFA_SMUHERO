@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Academic\Schedule;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -43,5 +44,8 @@ class DatabaseSeeder extends Seeder
         
         // Mmebuat kelas
         $this->call(StudyGroupSeeder::class);
+
+        // Membuat jadwal
+        $this->call(Schedule::class);
     }
 }

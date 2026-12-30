@@ -43,4 +43,7 @@ Route::prefix('v1/admin')
         // memanggil route pengelolaan jadwal
         require __DIR__ . '/schedules.php';
 
+        // memanggil route untuk melihat jurnal guru
+        require __DIR__ . '/teacher-journals.php';
+
     });
