@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('school_classes', function (Blueprint $table) {
-            $table->id();
-            $table->string('grade_level', 30);
-            $table->foreignId('major_id')->constrained('majors')->restrictOnDelete();
-            $table->string('class_number')->nullable();
-            $table->string('status');
-            $table->timestamps();
-        });
+      Schema::create('school_classes', function (Blueprint $table) {
+        $table->id();
+        $table->string('grade_level', 30);
+        $table->foreignId('major_id')->constrained('majors')->restrictOnDelete();
+        $table->string('class_number')->nullable();
+        $table->enum('status', ['active', 'inactive']);
+        $table->timestamps();
+      });
     }
 
     public function down(): void

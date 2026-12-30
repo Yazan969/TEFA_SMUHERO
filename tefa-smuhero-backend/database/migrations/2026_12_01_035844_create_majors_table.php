@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('majors', function (Blueprint $table) {
             $table->id();
-            $table->string('major_name');
-            $table->string('status');
+            $table->string('name');
+            $table->enum('status', ['active', 'inactive']);
             $table->timestamps();
         });
     }

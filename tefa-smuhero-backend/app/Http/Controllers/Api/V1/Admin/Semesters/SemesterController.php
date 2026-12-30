@@ -46,7 +46,7 @@ class SemesterController extends Controller
             'data' => $data
         ], 200);
     }
-    public function update(UpdateSemesterRequest $request, int|string $id): JsonResponse
+    public function update(int|string $id, UpdateSemesterRequest $request): JsonResponse
     {
         $data = $this->semesterService->updateSemester( $id, $request->validated());
         // $data = $this->semesterService->updateSemester($request->validated(), $id);
@@ -80,7 +80,7 @@ class SemesterController extends Controller
     }
     public function activate(int|string $id): JsonResponse
     {
-        $data = $this->semesterService->activate($id);
+        $data = $this->semesterService->activateSemester($id);
 
         if(!$data){
             return response()->json([

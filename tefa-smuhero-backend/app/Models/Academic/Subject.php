@@ -2,8 +2,10 @@
 
 namespace App\Models\Academic;
 
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Override;
 
 class Subject extends Model
 {
@@ -17,6 +19,13 @@ class Subject extends Model
         'category',
         'status',
     ];
+
+    protected function casts()
+    {
+        return [
+            'status' => StatusEnum::class
+        ];
+    }
 
     public function activeSubject(Builder $query): Builder
     {

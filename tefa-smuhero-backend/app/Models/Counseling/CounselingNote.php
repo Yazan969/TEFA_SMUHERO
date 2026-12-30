@@ -2,6 +2,7 @@
 
 namespace App\Models\Counseling;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\Academic\Student;
 use App\Models\Academic\Teacher;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +16,7 @@ class CounselingNote extends Model
         'teacher_id',
         'date',
         'notes',
-        'follow_up',
+        'follow_up_action',
         'status',
     ];
 
@@ -23,6 +24,7 @@ class CounselingNote extends Model
     {
         return [
             'date' => 'date',
+            'status' => StatusEnum::class
         ];
     }
 

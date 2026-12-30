@@ -22,7 +22,7 @@ class StudentScore extends Model
     {
         return [
             'score' => 'decimal:2',
-            'date' => 'date',
+            'date' => 'date'
         ];
     }
 
