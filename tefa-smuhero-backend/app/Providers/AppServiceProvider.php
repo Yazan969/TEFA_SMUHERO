@@ -14,6 +14,8 @@ use App\Interfaces\Repositories\Academic\SubjectRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherPositionRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Interfaces\Repositories\Academic\ScheduleRepositoryInterface;
+use App\Interfaces\Repositories\Counseling\CounselingNoteRepositoryInterface;
+use App\Interfaces\Repositories\Counseling\ViolationRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherJournalRepositoryInterface;
 use App\Interfaces\Repositories\Academic\SubjectTeacherRepositoryInterface;
 
@@ -29,6 +31,8 @@ use App\Repositories\Academic\SubjectRepository;
 use App\Repositories\Academic\TeacherPositionRepository;
 use App\Repositories\Academic\TeacherRepository;
 use App\Repositories\Academic\ScheduleRepository;
+use App\Repositories\Counseling\CounselingNoteRepository;
+use App\Repositories\Counseling\ViolationRepository;
 use App\Repositories\Academic\TeacherJournalRepository;
 use App\Repositories\Academic\SubjectTeacherRepository;
 
@@ -107,6 +111,16 @@ class AppServiceProvider extends ServiceProvider
     $this->app->bind(
         HomeroomTeacherRepositoryInterface::class,
         HomeroomTeacherRepository::class
+    );
+
+    $this->app->bind(
+        CounselingNoteRepositoryInterface::class,
+        CounselingNoteRepository::class
+    );
+
+    $this->app->bind(
+        ViolationRepositoryInterface::class,
+        ViolationRepository::class
     );
     
 
