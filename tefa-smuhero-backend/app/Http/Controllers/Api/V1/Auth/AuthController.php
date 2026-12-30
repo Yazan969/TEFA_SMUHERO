@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1\Auth;
 
+use App\Enums\Academic\StatusEnum;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
@@ -24,7 +25,7 @@ class AuthController extends Controller
             $user = User::create([
                 'email' => $validate['email'],
                 'password' => Hash::make($validate['password']),
-                'status' => 'active',
+                'status' => StatusEnum::Active,
             ]);
 
             $token = $user->createToken(
@@ -85,7 +86,7 @@ class AuthController extends Controller
                     'birth_place' => $validate['birth_place'] ?? null,
                     'birth_date' => $validate['birth_date'] ?? null,
                     'phone_number' => $validate['phone_number'],
-                    'status' => 'active',
+                    'status' => StatusEnum::Active,
                 ]);
 
                 $user->update([
@@ -102,7 +103,7 @@ class AuthController extends Controller
                     'user_id' => $user->id,
                     'name' => $validate['name'],
                     'employee_number' => $validate['employee_number'],
-                    'status' => 'active',
+                    'status' => StatusEnum::Active,
                 ],
             ], 201);
 
@@ -137,7 +138,7 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            if ($user->status !== 'active') {
+            if ($user->status !== StatusEnum::Active) {
                 return response()->json([
                     'message' => 'Akun Anda sudah tidak aktif.',
                 ], 403);

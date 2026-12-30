@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -18,7 +19,7 @@ class AdminSeeder extends Seeder
             [
                 'name' => 'Administrator',
                 'password' => Hash::make('Admin12345'),
-                'status' => true,
+                'status' => StatusEnum::Active,
             ]
         );
         $admin->assignRole('admin');

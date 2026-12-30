@@ -16,7 +16,7 @@ class RoleSeeder extends Seeder
         ]);
 
         Role::firstOrCreate([
-            'name' => 'guru',
+            'name' => 'teacher',
             'guard_name' => 'web',
         ]);
     }
