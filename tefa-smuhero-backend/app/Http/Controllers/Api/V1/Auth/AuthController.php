@@ -6,6 +6,7 @@ use App\Enums\Academic\StatusEnum;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Enums\Auth\UserStatus;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -22,11 +23,13 @@ class AuthController extends Controller
                 'password' => 'required|string|min:8',
             ]);
 
-            $user = User::create([
-                'email' => $validate['email'],
-                'password' => Hash::make($validate['password']),
-                'status' => StatusEnum::Active,
-            ]);
+            $user = DB::transaction(function () use ($validate) {
+                return User::create([
+                    'email' => $validate['email'],
+                    'password' => Hash::make($validate['password']),
+                    'status' => UserStatus::Pending->value,
+                ]);
+            });
 
             $token = $user->createToken(
                 'registration',
@@ -52,7 +55,6 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => 'Terjadi kesalahan saat register',
-                'error' => $e->getMessage()
             ], 500);
         }
     }
@@ -63,7 +65,7 @@ class AuthController extends Controller
         try {
             $user = $request->user();
 
-            if ($user->teacher) {
+            if ($user->teacher) {   
                 return response()->json([
                     'message' => 'Profile guru sudah pernah dilengkapi.'
                 ], 409);
@@ -71,28 +73,30 @@ class AuthController extends Controller
 
             $validate = $request->validate([
                 'employee_number' => 'required|string|max:50|unique:teachers,employee_number',
-                'name' => 'required|string|max:150',
+                'name' => 'required|string|max:100',
                 'gender' => 'required|string|max:20',
-                'birth_place' => 'nullable|string|max:150',
-                'birth_date' => 'nullable|date',
+                'birth_place' => 'required|string|max:100',
+                'birth_date' => 'required|date',
                 'phone_number' => 'required|string|max:30',
             ]);
 
-            \Illuminate\Support\Facades\DB::transaction(function () use ($user, $validate) {
+                DB::transaction(function () use ($user, $validate) {
                 $user->teacher()->create([
                     'employee_number' => $validate['employee_number'],
                     'name' => $validate['name'],
                     'gender' => $validate['gender'],
-                    'birth_place' => $validate['birth_place'] ?? null,
-                    'birth_date' => $validate['birth_date'] ?? null,
+                    'birth_place' => $validate['birth_place'],
+                    'birth_date' => $validate['birth_date'],
                     'phone_number' => $validate['phone_number'],
-                    'status' => StatusEnum::Active,
+                    'status' => $user->status,
                 ]);
 
                 $user->update([
                     'name' => $validate['name'],
                     'profile_completed_at' => now(),
                 ]);
+
+                $user->assignRole('guru');
             });
 
             $user->currentAccessToken()->delete();
@@ -103,7 +107,7 @@ class AuthController extends Controller
                     'user_id' => $user->id,
                     'name' => $validate['name'],
                     'employee_number' => $validate['employee_number'],
-                    'status' => StatusEnum::Active,
+                    'status' => $user->status,
                 ],
             ], 201);
 
@@ -138,10 +142,29 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            if ($user->status !== StatusEnum::Active) {
-                return response()->json([
-                    'message' => 'Akun Anda sudah tidak aktif.',
-                ], 403);
+            switch ($user->status?->value) {
+                case UserStatus::Pending->value:
+                    return response()->json([
+                        'message' => 'Akun Anda sedang menunggu persetujuan administrator.',
+                    ], 403);
+
+                case UserStatus::Rejected->value:
+                    return response()->json([
+                        'message' => 'Pendaftaran akun Anda ditolak.',
+                    ], 403);
+
+                case UserStatus::Inactive->value:
+                    return response()->json([
+                        'message' => 'Akun Anda sedang dinonaktifkan.',
+                    ], 403);
+
+                case UserStatus::Active->value:
+                    break;
+
+                default:
+                    return response()->json([
+                        'message' => 'Status akun tidak valid.',
+                    ], 403);
             }
 
             $token = $user->createToken('auth_token')->plainTextToken;
@@ -165,7 +188,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => 'Terjadi kesalahan saat login.',
-            ], 500);
+            ], 500);   
         }
     }
 
@@ -205,13 +228,14 @@ class AuthController extends Controller
                 'sometimes',
                 'required',
                 'string',
+                'max:50',
                 'unique:teachers,employee_number,' . $teacher->id,
             ],
-            'name' => ['sometimes', 'required', 'string', 'max:225'],
-            'gender' => ['sometimes', 'required', 'string'],
-            'birth_place' => ['sometimes', 'nullable', 'string', 'max:255'],
-            'birth_date' => ['sometimes', 'nullable', 'date'],
-            'phone_number' => ['sometimes', 'required', 'string', 'max:20'],
+            'name' => ['sometimes', 'required', 'string', 'max:100'],
+            'gender' => ['sometimes', 'required', 'string', 'max:20'],
+            'birth_place' => ['sometimes', 'required', 'string', 'max:100'],
+            'birth_date' => ['sometimes', 'required', 'date'],
+            'phone_number' => ['sometimes', 'required', 'string', 'max:30'],
         ]);
 
         DB::transaction(function () use ($user, $teacher, $validated) {

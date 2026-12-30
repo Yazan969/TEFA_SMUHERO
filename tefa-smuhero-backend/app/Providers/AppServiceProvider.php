@@ -15,6 +15,8 @@ use App\Interfaces\Repositories\Academic\TeacherPositionRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Interfaces\Repositories\Academic\ScheduleRepositoryInterface;
 use App\Interfaces\Repositories\Academic\TeacherJournalRepositoryInterface;
+use App\Interfaces\Repositories\Academic\SubjectTeacherRepositoryInterface;
+
 use App\Repositories\Academic\AcademicYearRepository;
 use App\Repositories\Academic\ClassRepository;
 use App\Repositories\Academic\HomeroomTeacherRepository;
@@ -28,6 +30,8 @@ use App\Repositories\Academic\TeacherPositionRepository;
 use App\Repositories\Academic\TeacherRepository;
 use App\Repositories\Academic\ScheduleRepository;
 use App\Repositories\Academic\TeacherJournalRepository;
+use App\Repositories\Academic\SubjectTeacherRepository;
+
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -110,7 +114,12 @@ class AppServiceProvider extends ServiceProvider
         TeacherJournalRepositoryInterface::class,
         TeacherJournalRepository::class
     );
-
+     
+     // Binding repository subject teacher.
+     $this->app->bind(
+        SubjectTeacherRepositoryInterface::class,
+        SubjectTeacherRepository::class
+    );
 }
 
     public function boot(): void

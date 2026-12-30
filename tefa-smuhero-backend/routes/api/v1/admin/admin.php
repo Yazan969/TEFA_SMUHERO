@@ -46,4 +46,6 @@ Route::prefix('v1/admin')
         // memanggil route untuk melihat jurnal guru
         require __DIR__ . '/teacher-journals.php';
 
+        // Memanggil route pengelolaan pengampu mata pelajaran
+        require __DIR__ . '/subject-teachers.php';
     });
