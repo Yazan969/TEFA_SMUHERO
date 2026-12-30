@@ -43,4 +43,6 @@ Route::prefix('v1/admin')
         // memanggil route pengelolaan jadwal
         require __DIR__ . '/schedules.php';
 
+        // Memanggil route pengelolaan pengampu mata pelajaran
+        require __DIR__ . '/subject-teachers.php';
     });

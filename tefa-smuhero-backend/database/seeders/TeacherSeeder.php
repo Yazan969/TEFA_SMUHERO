@@ -2,12 +2,14 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Academic\StatusEnum;
 use App\Models\User;
 use App\Models\Academic\Teacher;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
+//seeder ini bisa menggunakan Enum, tapi belum diterapkan
 class TeacherSeeder extends Seeder
 {
     public function run(): void
@@ -19,7 +21,7 @@ class TeacherSeeder extends Seeder
                     'name' => 'Budi Santoso',
                     'email' => 'budi.guru@smuhero.test',
                     'password' => 'Guru12345',
-                    'status' => true,
+                    'status' => StatusEnum::Active,
                 ],
                 'teacher' => [
                     'employee_number' => 'GURU001',
@@ -28,7 +30,7 @@ class TeacherSeeder extends Seeder
                     'birth_place' => 'Banyuwangi',
                     'birth_date' => '1985-05-12',
                     'phone_number' => '081234567801',
-                    'status' => 'active',
+                    'status' => StatusEnum::Active,
                 ],
             ],
             [
@@ -36,7 +38,7 @@ class TeacherSeeder extends Seeder
                     'name' => 'Siti Aminah',
                     'email' => 'siti.guru@smuhero.test',
                     'password' => 'Guru12345',
-                    'status' => true,
+                    'status' => StatusEnum::Active,
                 ],
                 'teacher' => [
                     'employee_number' => 'GURU002',
@@ -45,7 +47,7 @@ class TeacherSeeder extends Seeder
                     'birth_place' => 'Jember',
                     'birth_date' => '1990-08-20',
                     'phone_number' => '081234567802',
-                    'status' => 'active',
+                    'status' => StatusEnum::Active,
                 ],
             ],
         ];
