@@ -3,17 +3,23 @@
 namespace App\Models\Academic;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StudyGroup extends Model
 {
     protected $table = 'study_groups';
 
     protected $fillable = [
-        'school_class_id',	
+        'school_class_id',
         'semester_id',
         'capacity',
-        'status'	
+        'status'
     ];
 
-    //Butuh eloquent relasi
+
+    // Mengambil seluruh riwayat pengampu pada rombel.
+    public function subjectTeachers(): HasMany
+    {
+        return $this->hasMany(SubjectTeacher::class);
+    }
 }
