@@ -4,6 +4,7 @@ namespace App\Models\Academic;
 
 use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 class TeacherJournal extends Model
@@ -14,6 +15,7 @@ class TeacherJournal extends Model
         'schedule_id',
         'date',
         'activity_title',
+        'activity_detail',
         'notes',
         'status'
     ];
@@ -23,5 +25,10 @@ class TeacherJournal extends Model
         return [
             'status' => StatusEnum::class
         ];
+    }
+
+    public function schedule(): BelongsTo
+    {
+        return $this->BelongsTo(Schedule::class);
     }
 }
