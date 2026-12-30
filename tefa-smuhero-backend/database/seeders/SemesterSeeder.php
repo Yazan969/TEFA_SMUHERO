@@ -11,7 +11,7 @@ class SemesterSeeder extends Seeder
 {
     public function run(): void
     {
-        Semester::insert([
+        $semesters = [
             [
                 'academic_year_id' => 1,
                 'name' => 'Ganjil',
@@ -42,6 +42,6 @@ class SemesterSeeder extends Seeder
                 'name' => 'Genap',
                 'status' => StatusEnum::Inactive->value,
             ],
-        ]);
+        ];
     }
 }

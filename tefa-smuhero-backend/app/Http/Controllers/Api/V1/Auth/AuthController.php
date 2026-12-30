@@ -141,7 +141,7 @@ class AuthController extends Controller
                 ], 401);
             }
 
-            switch ($user->status) {
+            switch ($user->status?->value) {
                 case UserStatus::Pending->value:
                     return response()->json([
                         'message' => 'Akun Anda sedang menunggu persetujuan administrator.',
@@ -187,7 +187,7 @@ class AuthController extends Controller
 
             return response()->json([
                 'message' => 'Terjadi kesalahan saat login.',
-            ], 500);
+            ], 500);   
         }
     }
 

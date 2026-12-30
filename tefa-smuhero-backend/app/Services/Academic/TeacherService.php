@@ -5,6 +5,8 @@ namespace App\Services\Academic;
 use App\Interfaces\Repositories\Academic\TeacherRepositoryInterface;
 use App\Models\Academic\Teacher;
 use App\Models\User;
+use App\Enums\Auth\UserStatus;
+use App\Enums\Academic\StatusEnum;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -85,9 +87,15 @@ class TeacherService
                 );
             }
 
-            $teacher->user()->update([
+            $user = $teacher->user;
+
+            $user->update([
                 'status' => $status,
             ]);
+
+            if ($status === 'inactive') {
+                $user->tokens()->delete();
+            }
 
             return $this->teacherRepository->update($id, [
                 'status' => $status,
@@ -108,8 +116,8 @@ class TeacherService
             }
 
             if (
-                $teacher->status !== 'pending' ||
-                $teacher->user->status !== 'pending'
+                $teacher->status !== StatusEnum::Pending ||
+                $teacher->user->status !== UserStatus::Pending
             ) {
                 throw ValidationException::withMessages([
                     'status' => 'Registrasi guru tidak dalam status pending.',
@@ -139,8 +147,8 @@ class TeacherService
             }
 
             if (
-                $teacher->status !== 'pending' ||
-                $teacher->user->status !== 'pending'
+                $teacher->status !== StatusEnum::Pending ||
+                $teacher->user->status !== UserStatus::Pending
             ) {
                 throw ValidationException::withMessages([
                     'status' => 'Registrasi guru tidak dalam status pending.',
