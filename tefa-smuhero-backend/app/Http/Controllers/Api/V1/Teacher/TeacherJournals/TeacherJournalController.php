@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api\V1\Teacher\TeacherJournals;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\storeTeacherJournalRequest;
-use App\Http\Requests\updateTeacherJournalRequest;
+use App\Http\Requests\Api\V1\Teacher\storeTeacherJournalRequest;
+use App\Http\Requests\Api\V1\Teacher\updateTeacherJournalRequest;
 use App\Services\Academic\TeacherJournalService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

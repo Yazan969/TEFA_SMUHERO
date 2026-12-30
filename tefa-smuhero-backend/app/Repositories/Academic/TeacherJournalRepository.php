@@ -16,16 +16,14 @@ class TeacherJournalRepository extends BaseRepository implements TeacherJournalR
         parent::__construct(new TeacherJournal);
     }
 
-public function getAllTeacherJournalsByTeacherId(int|string $id): LengthAwarePaginator
+public function getAllTeacherJournalsByTeacherId(int|string $id)
 {
-    $query = $this->model->newQuery()
-        ->with(['schedule'])
-        ->whereHas('schedule.subjectTeacher', function ($q) use ($id): void {
-            $q->where('teacher_id', $id);
-        });
+    // return $this->model->newQuery()
+    //     ->with(['schedule'])
+    //     ->whereHas('schedule.subjectTeacher', function ($q) use ($id): void {
+    //         $q->where('teacher_id', $id);
+    //     });
 
-    return $query
-        ->latest('date')
-        ->paginate(15);
+    
 }
 }
